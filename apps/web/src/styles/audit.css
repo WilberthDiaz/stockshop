@@ -1,0 +1,78 @@
+/* ---------- Auditoría ---------- */
+.audit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-list[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+/* Fecha · usuario · etiqueta · resumen · botón */
+.audit-item {
+  display: grid;
+  grid-template-columns: 150px 140px 110px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.audit-item:first-child {
+  border-top: 0;
+}
+
+.audit-item__time {
+  color: var(--color-text-soft);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.audit-item__user {
+  font-weight: 700;
+  color: var(--color-brand-deep);
+}
+
+.audit-item__tag {
+  justify-self: start;
+  margin-left: 0;
+}
+
+.audit-item__changes {
+  grid-column: 4 / -1;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  list-style: none;
+  font-size: var(--step--1);
+}
+
+.badge--move {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge--danger {
+  background: var(--color-danger-bg);
+  color: var(--color-action-hover);
+}
+
+/* Pantallas chicas: todo en columna */
+@media (max-width: 760px) {
+  .audit-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .audit-item__time,
+  .audit-item__summary,
+  .audit-item__changes {
+    grid-column: 1 / -1;
+  }
+
+  .audit-item__toggle {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

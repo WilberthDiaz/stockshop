@@ -18,7 +18,7 @@ const MENU: MenuItem[] = [
   { label: 'Ver la tienda', to: '/' },
   { label: 'Proveedores' },
   { label: 'Usuarios', to: '/admin/usuarios' },
-  { label: 'Auditoría', roles: ['SUPERADMIN'] },
+  { label: 'Auditoría', to: '/admin/auditoria', roles: ['SUPERADMIN'] },
 ]
 
 export function AdminLayout() {

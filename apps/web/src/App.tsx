@@ -1,5 +1,6 @@
 import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
+import { AuditPage } from './admin/audit/AuditPage'
 import { AdminLayout } from './admin/AdminLayout'
 import { CategoriesPage } from './admin/inventory/CategoriesPage'
 import { InventoryPage } from './admin/inventory/InventoryPage'
@@ -56,6 +57,11 @@ const router = createBrowserRouter([
           { path: 'inventario/:id', element: <ProductFormPage /> },
           // Usuarios: entran admins y superusuario; cada quien ve sus acciones
           { path: 'usuarios', element: <UsersPage /> },
+          // Auditoría: solo el superusuario
+          {
+            element: <RequireAuth roles={['SUPERADMIN']} />,
+            children: [{ path: 'auditoria', element: <AuditPage /> }],
+          },
         ],
       },
     ],
