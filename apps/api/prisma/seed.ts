@@ -18,20 +18,21 @@ const prisma = new PrismaClient({
 // El primer superusuario sale del .env (SUPERADMIN_*): ninguna contraseña en el código.
 // Si ya existe, NO se cambia su contraseña (pudo cambiarla después);
 // solo se asegura de que siga siendo superusuario y esté activo.
-async function seedSuperadmin() {
+// Devuelve su id (los movimientos de carga inicial quedan a su nombre).
+async function seedSuperadmin(): Promise<number | null> {
   const name = process.env['SUPERADMIN_NAME'];
   const rawEmail = process.env['SUPERADMIN_EMAIL'];
   const password = process.env['SUPERADMIN_PASSWORD'];
   if (!name || !rawEmail || !password) {
     console.log('Sin SUPERADMIN_* en .env: no se creó el superusuario');
-    return;
+    return null;
   }
   if (password.length < 8) {
     throw new Error('SUPERADMIN_PASSWORD debe tener al menos 8 caracteres');
   }
 
   const email = normalizeEmail(rawEmail);
-  await prisma.user.upsert({
+  const user = await prisma.user.upsert({
     where: { email },
     update: { role: 'SUPERADMIN', isActive: true },
     create: {
@@ -42,6 +43,7 @@ async function seedSuperadmin() {
     },
   });
   console.log(`Superusuario listo: ${email}`);
+  return user.id;
 }
 
 // Características de ejemplo: solo usan lo que ya dice el nombre de la pieza.
@@ -225,7 +227,8 @@ const products: SeedProduct[] = [
 const costOf = (price: number) => Math.round(price * 0.6);
 
 async function main() {
-  await seedSuperadmin();
+  const superadminId = await seedSuperadmin();
+  let initialMovements = 0;
 
   // Los productos primero: así ninguna categoría borrada deja productos huérfanos
   const removedProducts = await prisma.product.deleteMany({
@@ -257,17 +260,48 @@ async function main() {
       status: product.status ?? ProductStatus.PUBLISHED,
       categoryId: categoryIds.get(category),
     };
-    // update también: si cambias un precio aquí y vuelves a correr el seed, se aplica
-    await prisma.product.upsert({
+    // update también: si cambias un precio aquí y vuelves a correr el seed, se aplica.
+    // Pero NUNCA la existencia: esa solo cambia con movimientos (entradas/salidas).
+    const { stock: _stock, ...withoutStock } = data;
+    const saved = await prisma.product.upsert({
       where: { sku: product.sku },
-      update: data,
+      update: withoutStock,
       create: data,
     });
+
+    // Para que la existencia cuadre en la auditoría, la que trae el seed entra
+    // como movimiento de inventario inicial (una sola vez por producto).
+    if (saved.stock > 0 && superadminId !== null) {
+      const hasMovements = await prisma.stockMovement.count({
+        where: { productId: saved.id },
+      });
+      if (hasMovements === 0) {
+        await prisma.stockMovement.create({
+          data: {
+            productId: saved.id,
+            type: 'ENTRADA',
+            reason: 'INVENTARIO_INICIAL',
+            quantity: saved.stock,
+            stockBefore: 0,
+            stockAfter: saved.stock,
+            note: 'Carga inicial (seed)',
+            userId: superadminId,
+          },
+        });
+        initialMovements++;
+      }
+    }
+  }
+  if (superadminId === null) {
+    console.log(
+      'Sin superusuario: no se registró el inventario inicial como movimiento',
+    );
   }
 
   console.log(
     `Seed listo: ${categories.length} categorías, ${products.length} productos` +
-      ` (borrados de prueba: ${removedProducts.count} productos, ${removedCategories.count} categorías)`,
+      ` (borrados de prueba: ${removedProducts.count} productos, ${removedCategories.count} categorías;` +
+      ` inventario inicial nuevo: ${initialMovements})`,
   );
 }
 
