@@ -19,4 +19,13 @@ export const business = {
   )}`,
   email: 'willdiaz40@gmail.com',
   address: ['Flores Magon #345', 'Col. Centro, C.P. 96600'],
+  // Pendientes que da el dueño. Mientras estén vacíos, la página de inicio
+  // simplemente no los muestra (nada de textos de relleno para el público).
+  hours: '', // ej. 'Lun a Sáb 9:00–19:00'
+  about: '', // párrafo de presentación en "Nosotros"
+  aboutPhoto: '', // ej. '/taller.jpg' (poner el archivo en apps/web/public)
+  mapEmbedUrl: '', // "Compartir > Insertar un mapa" de Google Maps (solo la URL src)
+  mapsHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    'Flores Magon 345, Col. Centro, 96600',
+  )}`,
 }

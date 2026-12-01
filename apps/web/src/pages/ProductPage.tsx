@@ -24,7 +24,7 @@ export function ProductPage() {
             ? 'Este producto ya no está disponible.'
             : `${error.message}.`}
         </p>
-        <Link to="/">Volver al catálogo</Link>
+        <Link to="/tienda">Volver al catálogo</Link>
       </div>
     )
   }
@@ -45,11 +45,11 @@ export function ProductPage() {
 
         <div className="product-detail__info">
           <nav aria-label="Ruta" className="crumbs">
-            <Link to="/">Catálogo</Link>
+            <Link to="/tienda">Catálogo</Link>
             {product.category && (
               <>
                 {' / '}
-                <Link to={`/?category=${product.category.slug}`}>
+                <Link to={`/tienda?category=${product.category.slug}`}>
                   {product.category.name}
                 </Link>
               </>

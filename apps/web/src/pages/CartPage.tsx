@@ -16,7 +16,7 @@ export function CartPage() {
     return (
       <div className="empty">
         <p>Tu carrito está vacío.</p>
-        <Link to="/">Ir al catálogo</Link>
+        <Link to="/tienda">Ir al catálogo</Link>
       </div>
     )
   }

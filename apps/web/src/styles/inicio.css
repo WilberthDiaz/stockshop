@@ -1,0 +1,653 @@
+/* ---------- Página de inicio (presentación de la empresa) ----------
+   Reutiliza de index.css: .site-strip, .brand, .hero*, .cta*, .band*, .tiles,
+   .tile, .product-grid y .status. Aquí solo lo propio de esta página. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* h3 y h4 traen margen del navegador y index.css solo reinicia h1, h2 y p */
+.ini-section h3,
+.ini-section h4,
+.ini-steps h3,
+.ini-form h3 {
+  margin: 0;
+}
+
+/* --- Encabezado --- */
+.ini-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ini-header__bar {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+
+.ini-brand {
+  flex: 1;
+  justify-content: center;
+}
+
+.ini-icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-brand);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ini-cart__count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-action);
+  color: var(--color-on-dark);
+  font-size: var(--step--1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ini-nav {
+  order: 5;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.ini-nav.is-open {
+  display: flex;
+}
+
+.ini-nav a {
+  padding: 14px 4px;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.ini-nav a:hover,
+.ini-nav a[aria-current='page'] {
+  color: var(--color-action);
+}
+
+.ini-header__cta {
+  display: none;
+  gap: 8px;
+}
+
+@media (min-width: 900px) {
+  .ini-header__bar {
+    padding-block: 14px;
+  }
+
+  .ini-menu-btn,
+  .ini-cart {
+    display: none;
+  }
+
+  .ini-brand {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+  }
+
+  .ini-nav {
+    order: 0;
+    width: auto;
+    margin-left: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 4px 24px;
+    border-top: 0;
+  }
+
+  .ini-nav a {
+    padding: 12px 4px;
+  }
+
+  .ini-nav a:hover,
+  .ini-nav a[aria-current='page'] {
+    border-bottom-color: var(--color-action);
+  }
+
+  .ini-header__cta {
+    display: inline-flex;
+  }
+}
+
+/* --- Portada --- */
+.ini-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  color: var(--color-brand-soft);
+}
+
+.ini-checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Accesos principales --- */
+.ini-entries {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 760px) {
+  .ini-entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.ini-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 2px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.ini-entry:hover {
+  border-color: var(--color-brand);
+}
+
+.ini-entry svg {
+  color: var(--color-action);
+}
+
+.ini-entry__title {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.ini-entry p {
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.ini-entry__go {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-action);
+}
+
+@media (min-width: 760px) {
+  .ini-entry {
+    padding: 32px;
+  }
+}
+
+/* --- Secciones --- */
+.ini-section {
+  background: var(--color-surface);
+}
+
+.ini-section__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 44px var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (min-width: 900px) {
+  .ini-section__inner {
+    padding-block: 64px;
+  }
+}
+
+.ini-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 860px;
+}
+
+.ini-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ini-eyebrow {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-action);
+}
+
+.ini-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.ini-title--light {
+  color: var(--color-on-dark);
+}
+
+/* --- Tarjetas de servicio --- */
+.ini-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .ini-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .ini-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.ini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.ini-card__icon {
+  color: var(--color-brand);
+}
+
+.ini-card__title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
+.ini-card p {
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.ini-section .ini-subtitle {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.ini-appliance-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .ini-appliance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .ini-appliance-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.ini-appliance {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.ini-appliance__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.ini-appliance h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
+.ini-appliance__head span {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.ini-appliance ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ini-appliance li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.35;
+}
+
+.ini-appliance li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 9px;
+  height: 5px;
+  border-left: 2.5px solid var(--color-action);
+  border-bottom: 2.5px solid var(--color-action);
+  transform: rotate(-45deg);
+}
+
+.ini-appliance--cta {
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--color-brand);
+  color: var(--color-on-dark);
+}
+
+.ini-appliance--cta h4 {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  text-transform: uppercase;
+  color: var(--color-on-dark);
+}
+
+.ini-appliance--cta p {
+  color: var(--color-brand-soft);
+  line-height: 1.4;
+}
+
+/* --- Así trabajamos --- */
+.ini-steps {
+  background: var(--color-brand);
+  color: var(--color-on-dark);
+}
+
+.ini-steps .ini-section__inner {
+  padding-block: 44px;
+}
+
+.ini-steps__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  counter-reset: paso;
+}
+
+@media (min-width: 640px) {
+  .ini-steps__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .ini-steps__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.ini-steps__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  counter-increment: paso;
+}
+
+.ini-steps__list li::before {
+  content: counter(paso);
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  /* Rosa claro: el rojo de la marca no contrasta sobre el azul marino */
+  color: #ff6b7d;
+}
+
+.ini-steps__list h3 {
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+
+.ini-steps__list p {
+  line-height: 1.45;
+  color: var(--color-brand-soft);
+}
+
+/* --- Nosotros --- */
+.ini-about {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px 40px;
+}
+
+.ini-about__photo {
+  flex: 1 1 360px;
+  max-width: 520px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.ini-about__copy {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ini-about__text {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.ini-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ini-points li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.ini-points svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-action);
+}
+
+/* --- Contacto --- */
+.ini-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .ini-contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
+.ini-contact__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ini-contact__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.ini-map {
+  width: 100%;
+  height: 220px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.cta--navy {
+  background: var(--color-brand);
+  color: var(--color-on-dark);
+}
+
+.cta--navy:hover {
+  background: var(--color-brand-deep);
+}
+
+.ini-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--color-bg);
+}
+
+.ini-form__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
+.ini-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ini-form input,
+.ini-form select,
+.ini-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--color-field);
+  border-radius: 9px;
+  background: var(--color-surface);
+  font-weight: 400;
+}
+
+.ini-form textarea {
+  padding-block: 12px;
+  resize: vertical;
+}
+
+.ini-form__submit {
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ini-form__note {
+  font-size: var(--step--1);
+  color: var(--color-text-soft);
+}
+
+/* --- Ajustes para pantallas angostas --- */
+.ini-brand .brand__top,
+.ini-brand .brand__name {
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .ini-section .tiles,
+  .ini-section .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ini-section .tile {
+    padding: 14px;
+  }
+}

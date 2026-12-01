@@ -4,7 +4,7 @@ export function NotFoundPage() {
   return (
     <div className="empty">
       <p>Esta página no existe.</p>
-      <Link to="/">Ir al catálogo</Link>
+      <Link to="/tienda">Ir al catálogo</Link>
     </div>
   )
 }

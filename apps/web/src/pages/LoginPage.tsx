@@ -41,7 +41,7 @@ export function LoginPage() {
               No soy yo: cerrar sesión y entrar con otra cuenta
             </button>
           </div>
-          <Link to="/" className="login__back">
+          <Link to="/tienda" className="login__back">
             ← Volver a la tienda
           </Link>
         </div>
@@ -63,7 +63,7 @@ export function LoginPage() {
   return (
     <main className="login">
       <div className="login__card">
-        <Link to="/" className="login__brand" aria-label="Ir a la tienda">
+        <Link to="/tienda" className="login__brand" aria-label="Ir a la tienda">
           <img src="/gallo-marca-color.png" alt="" width="640" height="613" />
           <span className="login__brand-text">
             <span className="login__brand-top">Refrigeración</span>
@@ -108,7 +108,7 @@ export function LoginPage() {
           </button>
         </form>
 
-        <Link to="/" className="login__back">
+        <Link to="/tienda" className="login__back">
           ← Volver a la tienda
         </Link>
       </div>

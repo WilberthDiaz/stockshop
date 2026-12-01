@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El Gallo — página de inicio (móvil)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Barlow',system-ui,sans-serif}
+a{color:#001F4D}a:hover{color:#D30220}
+.fld{width:100%;box-sizing:border-box;height:48px;border:1.5px solid #BCC3DF;border-radius:9px;padding:0 14px;font-family:inherit;font-size:16px;color:#0B1033;background:#FFFFFF}
+</style>
+</helmet>
+<div style="width:390px;background:#FFFFFF;color:#0B1033;font-family:'Barlow',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+
+<!-- Barra superior -->
+<header style="background:#FFFFFF;border-bottom:1px solid #D6DAEC;padding:10px 12px;display:flex;align-items:center;gap:8px">
+<button aria-label="Abrir menú" style="width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#001F4D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+<a href="#" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<img src="/_blob/d3551755243db0de559c5e7270788642" alt="" style="height:40px;width:auto;display:block">
+<span style="display:flex;flex-direction:column;line-height:1">
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#D30220">Refrigeración</span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:#D30220">El Gallo</span>
+</span>
+</a>
+<a href="Movil.dc.html" aria-label="Ir a la tienda" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#001F4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.2l2-8H6.4"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+</a>
+</header>
+
+<!-- Hero -->
+<section style="background:#001F4D;color:#FFFFFF;padding:32px 20px 36px;display:flex;flex-direction:column;gap:16px">
+<span style="align-self:flex-start;background:#D30220;color:#FFFFFF;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:6px">Taller y refaccionaria</span>
+<h1 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:46px;line-height:1;text-transform:uppercase">Tu refrigeración y línea blanca, en buenas manos</h1>
+<p style="margin:0;font-size:17px;line-height:1.45;color:#E4E8F6">Reparamos, damos mantenimiento e instalamos minisplits. O compra las refacciones en nuestra tienda en línea.</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<a href="#servicios" style="background:#D30220;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px;border-radius:10px;min-height:50px;display:flex;align-items:center;justify-content:center">Ver servicios</a>
+<a href="Movil.dc.html" style="background:transparent;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px;border-radius:10px;border:2px solid #FFFFFF;min-height:50px;box-sizing:border-box;display:flex;align-items:center;justify-content:center">Visitar la tienda en línea</a>
+</div>
+</section>
+
+<!-- Accesos -->
+<section style="background:#F3F4FA;padding:20px 16px;display:flex;flex-direction:column;gap:12px">
+<a href="#servicios" style="background:#FFFFFF;border:2px solid #D6DAEC;border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px;text-decoration:none;color:#0B1033">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D30220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5l-2.500 2.500-2.500-.5-.5-2.500z"/></svg>
+<span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:19px;color:#001F4D">Necesito un servicio</strong><span style="font-size:15px;color:#2B2F4A">Mantenimiento, compostura, instalación</span></span>
+</a>
+<a href="Movil.dc.html" style="background:#FFFFFF;border:2px solid #D6DAEC;border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px;text-decoration:none;color:#0B1033">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D30220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 4h2.2l2.3 11h10.2l2-8H6.4"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+<span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:19px;color:#001F4D">Quiero comprar refacciones</strong><span style="font-size:15px;color:#2B2F4A">Tienda en línea con existencias</span></span>
+</a>
+</section>
+
+<!-- Servicios -->
+<section id="servicios" style="padding:36px 16px;display:flex;flex-direction:column;gap:16px">
+<span style="font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#D30220">Servicios</span>
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:36px;line-height:1;text-transform:uppercase;color:#001F4D">Lo que hacemos en el taller y en tu casa</h2>
+<div style="border:1px solid #D6DAEC;border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#001F4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.800 2.800M15.600 15.600l2.800 2.800M5.600 18.400l2.800-2.800M15.600 8.400l2.800-2.800"/></svg>
+<span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:19px;color:#001F4D">Mantenimiento</strong><span style="font-size:16px;line-height:1.4;color:#2B2F4A">Limpieza y revisión preventiva.</span></span>
+</div>
+<div style="border:1px solid #D6DAEC;border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#001F4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M14.500 6.500a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5l-2.500 2.500-2.500-.5-.5-2.500z"/></svg>
+<span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:19px;color:#001F4D">Compostura</strong><span style="font-size:16px;line-height:1.4;color:#2B2F4A">Refrigeradores, lavadoras, secadoras y estufas.</span></span>
+</div>
+<div style="border:1px solid #D6DAEC;border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#001F4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 17l-1 3M12 17v3M17 17l1 3"/></svg>
+<span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:19px;color:#001F4D">Instalación de minisplit</strong><span style="font-size:16px;line-height:1.4;color:#2B2F4A">Tubería, vacío y arranque.</span></span>
+</div>
+<div style="border:1px solid #D6DAEC;border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#001F4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>
+<span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:19px;color:#001F4D">Diagnóstico</strong><span style="font-size:16px;line-height:1.4;color:#2B2F4A">Te decimos qué tiene y cuánto cuesta antes de reparar.</span></span>
+</div>
+</section>
+
+<!-- Así trabajamos -->
+<section style="background:#001F4D;color:#FFFFFF;padding:36px 20px;display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:36px;line-height:1;text-transform:uppercase">Así trabajamos</h2>
+<div style="display:flex;gap:16px;align-items:flex-start"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:44px;line-height:1;color:#FF6B7D;width:28px;flex:none">1</span><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:19px">Nos cuentas la falla</strong><span style="font-size:16px;line-height:1.4;color:#E4E8F6">Por WhatsApp, teléfono o formulario.</span></span></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:44px;line-height:1;color:#FF6B7D;width:28px;flex:none">2</span><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:19px">Orden de servicio</strong><span style="font-size:16px;line-height:1.4;color:#E4E8F6">Registramos tu aparato y su condición.</span></span></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:44px;line-height:1;color:#FF6B7D;width:28px;flex:none">3</span><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:19px">Reparación</strong><span style="font-size:16px;line-height:1.4;color:#E4E8F6">Con piezas de nuestro inventario.</span></span></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:44px;line-height:1;color:#FF6B7D;width:28px;flex:none">4</span><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:19px">Entrega y recibo</strong><span style="font-size:16px;line-height:1.4;color:#E4E8F6">Tu recibo en PDF por WhatsApp.</span></span></div>
+</section>
+
+<!-- Tienda -->
+<section style="padding:36px 16px;display:flex;flex-direction:column;gap:16px">
+<span style="font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#D30220">Tienda en línea</span>
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:36px;line-height:1;text-transform:uppercase;color:#001F4D">Refacciones y equipo a un clic</h2>
+<div style="display:flex;gap:10px;overflow-x:auto">
+<a href="Movil.dc.html" style="flex:0 0 auto;background:#FFFFFF;color:#0B1033;border:1px solid #BCC3DF;border-radius:999px;padding:0 18px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:15px">Compresores</a>
+<a href="Movil.dc.html" style="flex:0 0 auto;background:#FFFFFF;color:#0B1033;border:1px solid #BCC3DF;border-radius:999px;padding:0 18px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:15px">Refrigerantes</a>
+<a href="Movil.dc.html" style="flex:0 0 auto;background:#FFFFFF;color:#0B1033;border:1px solid #BCC3DF;border-radius:999px;padding:0 18px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:15px">Minisplits</a>
+<a href="Movil.dc.html" style="flex:0 0 auto;background:#FFFFFF;color:#0B1033;border:1px solid #BCC3DF;border-radius:999px;padding:0 18px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:15px">Refacciones</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div style="border:1px solid #D6DAEC;border-radius:12px;overflow:hidden"><div style="height:96px;background:#EBEEF8;display:flex;align-items:center;justify-content:center;color:#4A4F6B;font-size:13px">Foto</div><div style="padding:12px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600;line-height:1.25">Compresor 1/3 HP</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;color:#001F4D">$2,850</span></div></div>
+<div style="border:1px solid #D6DAEC;border-radius:12px;overflow:hidden"><div style="height:96px;background:#EBEEF8;display:flex;align-items:center;justify-content:center;color:#4A4F6B;font-size:13px">Foto</div><div style="padding:12px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600;line-height:1.25">Gas R-134a 13.6 kg</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;color:#001F4D">$1,620</span></div></div>
+</div>
+<a href="Movil.dc.html" style="background:#D30220;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px;border-radius:10px;min-height:50px;display:flex;align-items:center;justify-content:center">Ver todo el catálogo</a>
+</section>
+
+<!-- Contacto -->
+<section style="background:#F3F4FA;padding:36px 16px;display:flex;flex-direction:column;gap:16px">
+<span style="font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#D30220">Contacto</span>
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:36px;line-height:1;text-transform:uppercase;color:#001F4D">Pide tu servicio o cotización</h2>
+<a href="#" style="background:#001F4D;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px;border-radius:10px;min-height:50px;display:flex;align-items:center;justify-content:center">WhatsApp 923 127 6032</a>
+<form style="background:#FFFFFF;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px" onsubmit="return false">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">Nombre<input class="fld" type="text" placeholder="Tu nombre"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">Teléfono o WhatsApp<input class="fld" type="tel" placeholder="10 dígitos"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">¿Qué aparato es?<select class="fld"><option>Refrigerador</option><option>Lavadora</option><option>Secadora</option><option>Minisplit</option><option>Estufa</option><option>Otro</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">¿Qué le pasa?<textarea class="fld" rows="3" placeholder="Describe la falla" style="height:auto;padding:12px 14px;resize:vertical"></textarea></label>
+<button type="submit" style="height:52px;border:0;border-radius:10px;background:#D30220;color:#FFFFFF;font-family:inherit;font-weight:600;font-size:17px;cursor:pointer">Enviar solicitud</button>
+</form>
+<div style="display:flex;flex-direction:column;gap:4px;font-size:16px;line-height:1.45"><span><strong>Tel.</strong> (923) 23-00-66 · 01-800-821-72-54</span><span><strong>Dirección:</strong> Flores Magón #345, Col. Centro, C.P. 96600</span><span><strong>Horario:</strong> [HORARIO DE ATENCIÓN]</span></div>
+</section>
+
+<!-- Pie -->
+<footer style="background:#00143A;color:#DDE2F5;font-size:15px;line-height:1.6;padding:28px 20px;display:flex;flex-direction:column;gap:8px">
+<span style="background:#FFFFFF;border-radius:10px;padding:4px 10px;display:flex;align-self:flex-start"><img src="/_blob/d3551755243db0de559c5e7270788642" alt="" style="height:48px;width:auto;display:block"></span>
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;letter-spacing:.03em;text-transform:uppercase;color:#FFFFFF">Refrigeración El Gallo</span>
+<span>Taller y refaccionaria de refrigeración y línea blanca.</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3288}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -15,7 +15,7 @@ export function CategoryTiles() {
         <ul className="tiles">
           {categories.map((category) => (
             <li key={category.slug}>
-              <Link to={`/?category=${category.slug}`} className="tile">
+              <Link to={`/tienda?category=${category.slug}`} className="tile">
                 <span className="tile__name">{category.name}</span>
                 <span className="tile__count">
                   {category.productCount === 1

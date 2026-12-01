@@ -8,6 +8,7 @@ import './styles/inventory.css'
 import './styles/audit.css'
 import './styles/payroll.css'
 import './styles/scan.css'
+import './styles/inicio.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(

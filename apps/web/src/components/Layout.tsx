@@ -20,8 +20,8 @@ export function Layout() {
   const activeCategory = searchParams.get('category')
   const { data: categories } = useCategories()
   const cart = useCart()
-  // La portada (CatalogPage en "/") dibuja su propio ancho; las demás páginas usan .page
-  const isRoot = location.pathname === '/'
+  // La portada de la tienda (CatalogPage en "/tienda") dibuja su propio ancho; las demás páginas usan .page
+  const isRoot = location.pathname === '/tienda'
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -30,7 +30,7 @@ export function Layout() {
     if (typeof search === 'string' && search.trim()) {
       params.set('search', search.trim())
     }
-    navigate(`/?${params}`)
+    navigate(`/tienda?${params}`)
   }
 
   return (
@@ -112,7 +112,7 @@ export function Layout() {
 
         <nav className="aisles" aria-label="Categorías">
           <Link
-            to="/"
+            to="/tienda"
             className="aisle"
             aria-current={activeCategory ? undefined : 'page'}
           >
@@ -121,7 +121,7 @@ export function Layout() {
           {categories?.map((category) => (
             <Link
               key={category.slug}
-              to={`/?category=${category.slug}`}
+              to={`/tienda?category=${category.slug}`}
               className="aisle"
               aria-current={activeCategory === category.slug ? 'page' : undefined}
             >

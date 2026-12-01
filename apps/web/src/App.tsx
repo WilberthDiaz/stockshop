@@ -20,6 +20,7 @@ import { CartProvider } from './cart/CartProvider'
 import { Layout } from './components/Layout'
 import { CartPage } from './pages/CartPage'
 import { CatalogPage } from './pages/CatalogPage'
+import { InicioPage } from './pages/InicioPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { ProductPage } from './pages/ProductPage'
@@ -49,6 +50,8 @@ const queryClient: QueryClient = new QueryClient({
 const router = createBrowserRouter([
   // El login va fuera del Layout de la tienda: pantalla propia, sin encabezado
   { path: '/login', element: <LoginPage /> },
+  // Página de presentación de la empresa: lleva su propio encabezado y pie
+  { path: '/', element: <InicioPage /> },
   // Panel de admin: solo personal con sesión (ADMIN o SUPERADMIN)
   {
     path: '/admin',
@@ -86,7 +89,7 @@ const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { path: '/', element: <CatalogPage /> },
+      { path: '/tienda', element: <CatalogPage /> },
       { path: '/productos/:slug', element: <ProductPage /> },
       { path: '/carrito', element: <CartPage /> },
       { path: '*', element: <NotFoundPage /> },
