@@ -1,0 +1,150 @@
+/* ---------- Iniciar sesión ---------- */
+.login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5) var(--gutter);
+  background:
+    radial-gradient(circle at 85% 10%, rgb(255 255 255 / 0.06), transparent 40%),
+    var(--color-brand);
+}
+
+.login__card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-6) clamp(var(--space-5), 6vw, var(--space-7));
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 0 24px 60px rgb(1 15 54 / 0.35);
+}
+
+.login__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  text-decoration: none;
+}
+
+.login__brand img {
+  width: 56px;
+  height: auto;
+}
+
+.login__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.login__brand-top {
+  color: var(--color-action);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.login__brand-name {
+  color: var(--color-action);
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.login__title {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-brand);
+  line-height: 1.1;
+}
+
+.login__subtitle {
+  margin-top: var(--space-1);
+  color: var(--color-text-soft);
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field__label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.field__input {
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--color-field);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.field__input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-brand);
+}
+
+.form-error {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-bg);
+  color: var(--color-action-hover);
+  font-weight: 600;
+}
+
+.login__submit {
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-action);
+  color: var(--color-on-dark);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login__submit:hover {
+  background: var(--color-action-hover);
+}
+
+.login__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.login__back {
+  display: inline-block;
+  margin-top: var(--space-5);
+  color: var(--color-brand);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* Mensajes de RequireAuth (cargando, sin permiso) */
+.auth-status {
+  max-width: 560px;
+  margin: var(--space-8) auto;
+  padding: 0 var(--gutter);
+  text-align: center;
+  color: var(--color-text-soft);
+}
+
+.auth-status a {
+  color: var(--color-brand);
+  font-weight: 600;
+}

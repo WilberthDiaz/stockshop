@@ -1,0 +1,31 @@
+/* ---------- Tokens de uso ----------
+   Nombran PARA QUÉ sirve cada valor, no qué color es. Los componentes nuevos
+   usan estos; si la marca cambia de color, se toca solo la paleta base.
+   (La paleta base —--navy, --red, --ink…— vive por ahora en el :root de index.css.) */
+:root {
+  --color-bg: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--tint);
+  --color-text: var(--ink);
+  --color-text-soft: var(--ink-soft);
+  --color-border: var(--line);
+  --color-field: var(--field);
+  --color-brand: var(--navy);
+  --color-brand-deep: var(--navy-deep);
+  --color-brand-soft: var(--navy-soft);
+  --color-action: var(--red);
+  --color-action-hover: var(--red-dark);
+  --color-danger-bg: var(--red-tint);
+  --color-on-dark: #fff;
+  --color-focus: var(--focus);
+
+  /* Espacios (múltiplos de 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+}

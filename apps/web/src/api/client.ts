@@ -41,17 +41,47 @@ export class ApiError extends Error {
   }
 }
 
+// Quién inició sesión (lo que devuelve /auth/me). Nunca trae la contraseña.
+export type Role = 'SUPERADMIN' | 'ADMIN' | 'CUSTOMER'
+
+export interface SessionUser {
+  id: number
+  name: string
+  email: string
+  role: Role
+}
+
+// Convierte la respuesta de error de Nest en un ApiError con su mensaje en español
+async function toApiError(response: Response): Promise<ApiError> {
+  const body = (await response.json().catch(() => null)) as {
+    message?: string | string[]
+  } | null
+  const message = Array.isArray(body?.message)
+    ? body.message.join(', ')
+    : (body?.message ?? 'No se pudo conectar con la tienda')
+  return new ApiError(response.status, message)
+}
+
 // Todas las peticiones pasan por aquí. "/api" lo reenvía Vite a Nest (vite.config.ts).
+// Es el mismo origen, así que el navegador manda la cookie de sesión solo.
 export async function apiGet<T>(path: string): Promise<T> {
   const response = await fetch(`/api${path}`)
-  if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as {
-      message?: string | string[]
-    } | null
-    const message = Array.isArray(body?.message)
-      ? body.message.join(', ')
-      : (body?.message ?? 'No se pudo conectar con la tienda')
-    throw new ApiError(response.status, message)
-  }
+  if (!response.ok) throw await toApiError(response)
+  return response.json() as Promise<T>
+}
+
+// POST/PATCH/DELETE con cuerpo JSON. Un 204 (sin contenido) devuelve undefined.
+export async function apiSend<T>(
+  method: 'POST' | 'PATCH' | 'DELETE',
+  path: string,
+  body?: unknown,
+): Promise<T> {
+  const response = await fetch(`/api${path}`, {
+    method,
+    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  if (!response.ok) throw await toApiError(response)
+  if (response.status === 204) return undefined as T
   return response.json() as Promise<T>
 }
