@@ -19,3 +19,8 @@ export const sessionUserSelect = {
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
+
+// Para DTOs: @Transform(toNormalizedEmail) limpia el correo ANTES de validarlo,
+// así " Maria@Taller.com " pasa @IsEmail y llega como "maria@taller.com".
+export const toNormalizedEmail = ({ value }: { value: unknown }): unknown =>
+  typeof value === 'string' ? normalizeEmail(value) : value;

@@ -8,10 +8,41 @@ import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, ProductStatus } from '../src/generated/prisma/client';
 import { slugify } from '../src/common/slugify';
+import { hashPassword } from '../src/auth/password';
+import { normalizeEmail } from '../src/auth/session-user';
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env['DATABASE_URL'] }),
 });
+
+// El primer superusuario sale del .env (SUPERADMIN_*): ninguna contraseña en el código.
+// Si ya existe, NO se cambia su contraseña (pudo cambiarla después);
+// solo se asegura de que siga siendo superusuario y esté activo.
+async function seedSuperadmin() {
+  const name = process.env['SUPERADMIN_NAME'];
+  const rawEmail = process.env['SUPERADMIN_EMAIL'];
+  const password = process.env['SUPERADMIN_PASSWORD'];
+  if (!name || !rawEmail || !password) {
+    console.log('Sin SUPERADMIN_* en .env: no se creó el superusuario');
+    return;
+  }
+  if (password.length < 8) {
+    throw new Error('SUPERADMIN_PASSWORD debe tener al menos 8 caracteres');
+  }
+
+  const email = normalizeEmail(rawEmail);
+  await prisma.user.upsert({
+    where: { email },
+    update: { role: 'SUPERADMIN', isActive: true },
+    create: {
+      name,
+      email,
+      passwordHash: await hashPassword(password),
+      role: 'SUPERADMIN',
+    },
+  });
+  console.log(`Superusuario listo: ${email}`);
+}
 
 // Características de ejemplo: solo usan lo que ya dice el nombre de la pieza.
 // Cámbialas por las reales (marca, modelo, compatibilidad…) desde el admin.
@@ -194,6 +225,8 @@ const products: SeedProduct[] = [
 const costOf = (price: number) => Math.round(price * 0.6);
 
 async function main() {
+  await seedSuperadmin();
+
   // Los productos primero: así ninguna categoría borrada deja productos huérfanos
   const removedProducts = await prisma.product.deleteMany({
     where: { sku: { in: oldProductSkus } },

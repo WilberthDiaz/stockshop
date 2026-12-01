@@ -1,3 +1,4 @@
+import { Transform } from 'class-transformer';
 import {
   IsEmail,
   IsIn,
@@ -7,6 +8,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { toNormalizedEmail } from '../../auth/session-user';
 
 // Roles que el superusuario puede asignar (CUSTOMER es para la tienda, después)
 export const STAFF_ROLES = ['ADMIN', 'SUPERADMIN'] as const;
@@ -18,6 +20,7 @@ export class CreateUserDto {
   @MaxLength(80)
   name: string;
 
+  @Transform(toNormalizedEmail)
   @IsEmail({}, { message: 'Escribe un correo válido' })
   email: string;
 
