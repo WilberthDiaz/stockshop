@@ -2,6 +2,10 @@ import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-qu
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import { AuditPage } from './admin/audit/AuditPage'
 import { AdminLayout } from './admin/AdminLayout'
+import { EmployeesPage } from './admin/payroll/EmployeesPage'
+import { PayrollListPage } from './admin/payroll/PayrollListPage'
+import { PayrollReceiptsPage } from './admin/payroll/PayrollReceiptsPage'
+import { PayrollWeekPage } from './admin/payroll/PayrollWeekPage'
 import { CategoriesPage } from './admin/inventory/CategoriesPage'
 import { InventoryPage } from './admin/inventory/InventoryPage'
 import { ProductFormPage } from './admin/inventory/ProductFormPage'
@@ -57,6 +61,11 @@ const router = createBrowserRouter([
           { path: 'inventario/:id', element: <ProductFormPage /> },
           // Usuarios: entran admins y superusuario; cada quien ve sus acciones
           { path: 'usuarios', element: <UsersPage /> },
+          // Nómina semanal: admins capturan y cierran; el superusuario además reabre
+          { path: 'nomina', element: <PayrollListPage /> },
+          { path: 'nomina/:id', element: <PayrollWeekPage /> },
+          { path: 'nomina/:id/recibos', element: <PayrollReceiptsPage /> },
+          { path: 'empleados', element: <EmployeesPage /> },
           // Auditoría: solo el superusuario
           {
             element: <RequireAuth roles={['SUPERADMIN']} />,

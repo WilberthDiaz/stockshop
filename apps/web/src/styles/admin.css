@@ -362,6 +362,9 @@ td > .badge:first-child {
 
 /* Tablas: en pantallas chicas se deslizan de lado sin romper la página */
 .table-wrap {
+  /* relative: los textos ocultos para lectores de pantalla (position:absolute)
+     quedan dentro del scroll y no ensanchan toda la página en el celular */
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);

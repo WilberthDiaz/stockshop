@@ -14,6 +14,8 @@ interface MenuItem {
 const MENU: MenuItem[] = [
   { label: 'Resumen' },
   { label: 'Inventario', to: '/admin/inventario' },
+  { label: 'Nómina', to: '/admin/nomina' },
+  { label: 'Empleados', to: '/admin/empleados' },
   { label: 'Ventas' },
   { label: 'Ver la tienda', to: '/' },
   { label: 'Proveedores' },

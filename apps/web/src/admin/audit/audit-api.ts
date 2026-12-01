@@ -1,7 +1,13 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { apiGet, type Paginated } from '../../api/client'
 
-export type AuditGroup = 'logins' | 'users' | 'products' | 'movements' | 'categories'
+export type AuditGroup =
+  | 'logins'
+  | 'users'
+  | 'products'
+  | 'movements'
+  | 'categories'
+  | 'payroll'
 
 export interface AuditEntry {
   id: number
@@ -28,6 +34,7 @@ export const GROUP_LABEL: Record<AuditGroup, string> = {
   products: 'Productos',
   movements: 'Movimientos de stock',
   categories: 'Categorías',
+  payroll: 'Nómina y empleados',
 }
 
 export function useAudit(filters: AuditFilters) {

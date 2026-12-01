@@ -18,6 +18,9 @@ function actionTag(action: string): { label: string; tone: string } {
   if (action === 'STOCK_MOVEMENT') return { label: 'Movimiento', tone: 'move' }
   if (action.startsWith('PRODUCT_')) return { label: 'Producto', tone: 'soft' }
   if (action.startsWith('CATEGORY_')) return { label: 'Categoría', tone: 'soft' }
+  if (action.startsWith('PAYROLL_') || action.startsWith('EMPLOYEE_')) {
+    return { label: 'Nómina', tone: 'move' }
+  }
   if (action === 'USER_DELETED' || action === 'USER_DEACTIVATED') {
     return { label: 'Usuarios', tone: 'danger' }
   }
@@ -39,6 +42,25 @@ const FIELD_LABEL: Record<string, string> = {
   specs: 'Ficha técnica',
   role: 'Rol',
   isActive: 'Activo',
+  // Nómina y empleados
+  position: 'Cargo',
+  weeklySalary: 'Salario semanal',
+  dailySalary: 'Salario diario',
+  overtimeRate: 'Pago por minuto extra',
+  lateRate: 'Descuento por minuto de retardo',
+  absenceCost: 'Descuento por falta',
+  active: 'Activo',
+  notWorked: 'No trabajó',
+  days: 'Días',
+  overtimeMinutes: 'Minutos extra',
+  bonus: 'Bono',
+  proportionalPay: 'Pago proporcional',
+  lateMinutes: 'Minutos de retardo',
+  absences: 'Faltas',
+  advance: 'Anticipo',
+  imss: 'IMSS',
+  isr: 'ISR',
+  comments: 'Comentarios',
 }
 
 const VALUE_LABEL: Record<string, string> = {
@@ -49,10 +71,25 @@ const VALUE_LABEL: Record<string, string> = {
   ADMIN: 'Admin',
 }
 
+const MONEY_FIELDS = [
+  'price',
+  'cost',
+  'weeklySalary',
+  'dailySalary',
+  'absenceCost',
+  'bonus',
+  'proportionalPay',
+  'advance',
+  'imss',
+  'isr',
+]
+
 // "Precio: $90.00 → $95.00"
 function describeValue(field: string, value: unknown): string {
   if (value === null || value === undefined || value === '') return '(vacío)'
-  if (field === 'price' || field === 'cost') return formatPrice(String(value))
+  // Montos de producto y nómina llegan como texto en pesos ("547.92")
+  if (MONEY_FIELDS.includes(field)) return formatPrice(String(value))
+  if (field === 'overtimeRate' || field === 'lateRate') return `$${String(value)}/min`
   if (field === 'specs') return 'actualizada'
   if (typeof value === 'boolean') return value ? 'Sí' : 'No'
   return VALUE_LABEL[String(value)] ?? String(value)

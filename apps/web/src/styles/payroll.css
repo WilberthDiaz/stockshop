@@ -1,0 +1,242 @@
+/* ---------- Nómina ---------- */
+.payroll-table th,
+.payroll-table td {
+  padding: var(--space-2) var(--space-2);
+}
+
+.payroll-table__name {
+  min-width: 180px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.payroll-input {
+  width: 92px;
+  min-height: 38px;
+  padding: 0 var(--space-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.payroll-input:disabled {
+  background: var(--color-surface-alt);
+  color: var(--color-text-soft);
+}
+
+.payroll-table__net {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-brand-deep);
+}
+
+.payroll-table tfoot td {
+  border-top: 2px solid var(--color-brand);
+  background: var(--color-surface-alt);
+}
+
+.payroll-table__total-label {
+  text-align: right;
+  font-weight: 700;
+}
+
+.payroll-table__total {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-brand-deep);
+}
+
+.field--check {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  grid-column: 1 / -1;
+}
+
+/* ---------- Recibos ---------- */
+.receipts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.receipt {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.receipt__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-brand);
+}
+
+.receipt__business {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-brand-deep);
+}
+
+.receipt__owner {
+  color: var(--color-text-soft);
+  font-size: var(--step--1);
+}
+
+.receipt__meta {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px var(--space-3);
+  margin: 0;
+  font-size: var(--step--1);
+}
+
+.receipt__meta dt {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.receipt__meta dd {
+  margin: 0;
+}
+
+.receipt__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5);
+  margin: var(--space-5) 0;
+}
+
+.receipt__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.receipt__table caption {
+  padding-bottom: var(--space-2);
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--color-brand-deep);
+}
+
+.receipt__table td {
+  padding: var(--space-1) 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.receipt__table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt__table tfoot td {
+  border-bottom: 0;
+  border-top: 1.5px solid var(--color-text);
+  font-weight: 700;
+}
+
+.receipt__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  font-size: var(--step-1);
+}
+
+.receipt__words {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.receipt__obs {
+  margin-top: var(--space-3);
+  font-size: var(--step--1);
+}
+
+.receipt__sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-8) auto 0;
+  width: min(320px, 100%);
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+.receipt__line {
+  width: 100%;
+  border-top: 1.5px solid var(--color-text);
+}
+
+/* La hoja de control tiene 9 columnas: en el celular se desliza dentro de su cuadro */
+.control-sheet {
+  position: relative;
+  overflow-x: auto;
+}
+
+.control-sheet__table {
+  width: 100%;
+  margin-top: var(--space-4);
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+.control-sheet__table th,
+.control-sheet__table td {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.control-sheet__table th:first-child,
+.control-sheet__table td:first-child {
+  text-align: left;
+}
+
+/* Al imprimir: solo los recibos, uno por hoja, sin menú */
+@media print {
+  .admin-side,
+  .no-print {
+    display: none !important;
+  }
+
+  .admin {
+    display: block;
+    background: none;
+  }
+
+  .admin-main {
+    padding: 0;
+  }
+
+  .receipts {
+    gap: 0;
+  }
+
+  .receipt {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    break-after: page;
+  }
+
+  .receipt:last-child {
+    break-after: auto;
+  }
+}
