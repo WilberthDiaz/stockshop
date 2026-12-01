@@ -3,7 +3,10 @@ import { pageArgs, paginate } from '../common/pagination';
 import { slugSearch } from '../common/slugify';
 import { Prisma, ProductStatus } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import { StoreProductsQueryDto, StoreSort } from './dto/store-products-query.dto';
+import {
+  StoreProductsQueryDto,
+  StoreSort,
+} from './dto/store-products-query.dto';
 
 // Lo que un cliente puede ver de un producto. Con `select` elegimos campo por
 // campo, así que cost, minStock y status nunca salen de la base hacia la tienda.

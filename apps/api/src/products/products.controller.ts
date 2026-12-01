@@ -7,14 +7,20 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  UseGuards,
   Query,
 } from '@nestjs/common';
+import { AuthGuard } from '../auth/auth.guard';
+import { Roles } from '../auth/roles.decorator';
+import { RolesGuard } from '../auth/roles.guard';
 import { AdminProductsQueryDto } from './dto/admin-products-query.dto';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { ProductsService } from './products.service';
 
-// Rutas del panel de admin (incluyen el costo). Se protegerán con login en la Tarea 11.
+// Rutas del panel de admin (incluyen el costo): solo personal con sesión.
+@UseGuards(AuthGuard, RolesGuard)
+@Roles('ADMIN', 'SUPERADMIN')
 @Controller('admin/products')
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
@@ -35,10 +41,7 @@ export class ProductsController {
   }
 
   @Patch(':id')
-  update(
-    @Param('id', ParseIntPipe) id: number,
-    @Body() dto: UpdateProductDto,
-  ) {
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateProductDto) {
     return this.productsService.update(id, dto);
   }
 

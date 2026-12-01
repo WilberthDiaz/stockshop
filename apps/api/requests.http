@@ -6,6 +6,26 @@
 ### Salud de la API y la base de datos
 GET {{api}}/health
 
+### ---------- Sesión ----------
+# Las rutas /admin piden sesión. Corre primero este login: REST Client guarda
+# la cookie "session" y la manda sola en las siguientes peticiones.
+# Usa el correo y la contraseña de SUPERADMIN_* que están en apps/api/.env
+
+### Iniciar sesión
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@elgallo.test",
+  "password": "PON-AQUI-LA-DE-TU-.env"
+}
+
+### ¿Quién soy?
+GET {{api}}/auth/me
+
+### Cerrar sesión
+POST {{api}}/auth/logout
+
 ### ---------- Categorías (admin) ----------
 
 ### Listar categorías (incluye cuántos productos tiene cada una)
