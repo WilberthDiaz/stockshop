@@ -148,3 +148,18 @@
   color: var(--color-brand);
   font-weight: 600;
 }
+
+.login__submit--link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Botones de la tarjeta de login: el texto largo puede ocupar dos renglones */
+.login__card .btn {
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  white-space: normal;
+  line-height: 1.3;
+}

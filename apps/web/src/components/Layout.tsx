@@ -9,6 +9,7 @@ import {
 import { useCategories } from '../api/store'
 import { useCart } from '../cart/CartContext'
 import { business } from '../lib/business'
+import { SessionLinks } from './SessionLinks'
 import { SiteFooter } from './SiteFooter'
 import { WhatsAppBanner } from './WhatsAppBanner'
 
@@ -76,24 +77,7 @@ export function Layout() {
             <button type="submit">Buscar</button>
           </form>
           <div className="header-actions">
-            {/* La pantalla de login llega con la parte 1 del admin; por ahora /login da "no encontrada" */}
-            <Link to="/login" className="login-link">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
-              </svg>
-              Iniciar sesión
-            </Link>
+            <SessionLinks />
             <Link
               to="/carrito"
               className="cart-link"

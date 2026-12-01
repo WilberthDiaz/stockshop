@@ -1,6 +1,6 @@
 import { type FormEvent } from 'react'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router'
-import { useLogin, useMe } from '../auth/auth'
+import { Link, Navigate, useLocation } from 'react-router'
+import { useLogin, useLogout, useMe } from '../auth/auth'
 
 // A dónde volver después de entrar (RequireAuth guarda la página que se pidió)
 function useReturnTo(): string {
@@ -10,13 +10,44 @@ function useReturnTo(): string {
 }
 
 export function LoginPage() {
-  const navigate = useNavigate()
   const returnTo = useReturnTo()
   const { data: user } = useMe()
   const login = useLogin()
+  const logout = useLogout()
 
-  // Ya tiene sesión: directo al panel
-  if (user) return <Navigate to={returnTo} replace />
+  // Acaba de entrar: al panel (o a la página que había pedido)
+  if (login.isSuccess) return <Navigate to={returnTo} replace />
+
+  // Ya había una sesión abierta: se avisa de quién es, en lugar de mandar
+  // directo al panel con la cuenta de otra persona.
+  if (user) {
+    return (
+      <main className="login">
+        <div className="login__card">
+          <h1 className="login__title">Ya hay una sesión abierta</h1>
+          <p className="login__subtitle">
+            Estás conectado como <strong>{user.name}</strong> ({user.email}).
+          </p>
+          <div className="login__form">
+            <Link to={returnTo} className="login__submit login__submit--link">
+              Ir al panel como {user.name.split(' ')[0]}
+            </Link>
+            <button
+              type="button"
+              className="btn"
+              disabled={logout.isPending}
+              onClick={() => logout.mutate()}
+            >
+              No soy yo: cerrar sesión y entrar con otra cuenta
+            </button>
+          </div>
+          <Link to="/" className="login__back">
+            ← Volver a la tienda
+          </Link>
+        </div>
+      </main>
+    )
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -26,7 +57,6 @@ export function LoginPage() {
         email: String(form.get('email') ?? ''),
         password: String(form.get('password') ?? ''),
       },
-      { onSuccess: () => navigate(returnTo, { replace: true }) },
     )
   }
 
