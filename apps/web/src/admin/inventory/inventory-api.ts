@@ -21,6 +21,8 @@ export interface ProductSpec {
 export interface AdminProduct {
   id: number
   sku: string
+  // Código de fábrica para el lector (EAN/UPC…)
+  barcode: string | null
   name: string
   slug: string
   description: string | null
@@ -73,6 +75,7 @@ export interface InventoryFilters {
 // Lo que se manda al crear/editar (la existencia solo al crear)
 export interface ProductInput {
   sku?: string
+  barcode?: string | null
   name?: string
   description?: string
   imageUrl?: string
@@ -240,5 +243,47 @@ export function useDeleteCategory() {
   return useMutation({
     mutationFn: (id: number) => apiSend<void>('DELETE', `/admin/categories/${id}`),
     onSuccess: invalidate,
+  })
+}
+
+// ---------- Lector de código de barras ----------
+export interface BatchInput {
+  type: 'ENTRADA' | 'SALIDA'
+  reason: MovementReason
+  note?: string
+  items: { productId: number; quantity: number }[]
+}
+
+// Busca lo que escribió el lector (código de fábrica o SKU). 404 si no existe.
+export function lookupProduct(code: string) {
+  return apiGet<AdminProduct>(`/admin/products/lookup?code=${encodeURIComponent(code)}`)
+}
+
+export function useRegisterBatch() {
+  const invalidate = useInvalidateProducts()
+  return useMutation({
+    mutationFn: (input: BatchInput) => apiSend<MovementView[]>('POST', '/admin/movements/batch', input),
+    onSuccess: invalidate,
+  })
+}
+
+// Para asignarle a un producto el código que el lector no reconoció
+export function useAssignBarcode() {
+  const invalidate = useInvalidateProducts()
+  return useMutation({
+    mutationFn: ({ id, barcode }: { id: number; barcode: string }) =>
+      apiSend<AdminProduct>('PATCH', `/admin/products/${id}`, { barcode }),
+    onSuccess: invalidate,
+  })
+}
+
+// Hasta 50 productos (el máximo por página de la API) para elegir o imprimir etiquetas
+export function useProductPicker(search: string) {
+  const params = new URLSearchParams({ limit: '50' })
+  if (search.trim()) params.set('search', search.trim())
+  return useQuery({
+    queryKey: [...productsKey, 'picker', search.trim()],
+    queryFn: () => apiGet<Paginated<AdminProduct>>(`/admin/products?${params}`),
+    placeholderData: keepPreviousData,
   })
 }

@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import {
   type AdminProduct,
   type ProductInput,
@@ -38,6 +38,9 @@ export function ProductFormPage() {
 function ProductForm({ product }: { product?: AdminProduct }) {
   const navigate = useNavigate()
   const isNew = !product
+  // Viene de "Dar de alta producto nuevo" en Escanear: el código ya va puesto
+  const [searchParams] = useSearchParams()
+  const barcodeFromScan = searchParams.get('barcode') ?? ''
   const { data: categories } = useAdminCategories()
   const create = useCreateProduct()
   const update = useUpdateProduct(product?.id ?? 0)
@@ -55,6 +58,8 @@ function ProductForm({ product }: { product?: AdminProduct }) {
     const categoryId = text('categoryId')
     const input: ProductInput = {
       sku: text('sku').toUpperCase(),
+      // Vacío = sin código de fábrica (al editar, null lo borra)
+      barcode: text('barcode') || (isNew ? undefined : null),
       name: text('name'),
       description: text('description') || undefined,
       imageUrl: imageUrl.trim() || undefined,
@@ -97,16 +102,21 @@ function ProductForm({ product }: { product?: AdminProduct }) {
               Mínimo {product.minStock}. Solo cambia con entradas, salidas o ajustes.
             </span>
           </div>
-          <button
-            type="button"
-            className="btn btn--primary"
-            onClick={() => {
-              setNotice(null)
-              setMoving(true)
-            }}
-          >
-            Registrar movimiento
-          </button>
+          <div className="admin-page__actions">
+            <Link to={`/admin/inventario/etiquetas?ids=${product.id}`} className="btn">
+              Imprimir etiqueta
+            </Link>
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => {
+                setNotice(null)
+                setMoving(true)
+              }}
+            >
+              Registrar movimiento
+            </button>
+          </div>
         </section>
       )}
       {notice && (
@@ -128,6 +138,21 @@ function ProductForm({ product }: { product?: AdminProduct }) {
               title="3 a 30 caracteres: letras, números o guiones"
               defaultValue={product?.sku}
               style={{ textTransform: 'uppercase' }}
+            />
+          </label>
+          <label className="field">
+            <span className="field__label">Código de barras de fábrica (opcional)</span>
+            <input
+              className="field__input"
+              name="barcode"
+              maxLength={64}
+              placeholder="Escanéalo aquí con el lector"
+              autoComplete="off"
+              defaultValue={product?.barcode ?? barcodeFromScan}
+              // El lector presiona Enter al terminar: que no envíe el formulario
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') event.preventDefault()
+              }}
             />
           </label>
           <label className="field product-form__wide">

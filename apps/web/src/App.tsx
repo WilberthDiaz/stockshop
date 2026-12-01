@@ -9,6 +9,8 @@ import { PayrollReceiptsPage } from './admin/payroll/PayrollReceiptsPage'
 import { PayrollWeekPage } from './admin/payroll/PayrollWeekPage'
 import { CategoriesPage } from './admin/inventory/CategoriesPage'
 import { InventoryPage } from './admin/inventory/InventoryPage'
+import { LabelsPage } from './admin/inventory/LabelsPage'
+import { ScanPage } from './admin/inventory/ScanPage'
 import { ProductFormPage } from './admin/inventory/ProductFormPage'
 import { UsersPage } from './admin/users/UsersPage'
 import { ApiError } from './api/client'
@@ -59,6 +61,9 @@ const router = createBrowserRouter([
           { path: 'inventario', element: <InventoryPage /> },
           { path: 'inventario/nuevo', element: <ProductFormPage /> },
           { path: 'inventario/categorias', element: <CategoriesPage /> },
+          // Lector de código de barras y etiquetas
+          { path: 'inventario/escanear', element: <ScanPage /> },
+          { path: 'inventario/etiquetas', element: <LabelsPage /> },
           { path: 'inventario/:id', element: <ProductFormPage /> },
           // Usuarios: entran admins y superusuario; cada quien ve sus acciones
           { path: 'usuarios', element: <UsersPage /> },

@@ -58,6 +58,12 @@ export function InventoryPage() {
           <p className="admin-page__lead">Lo que cambies aquí se actualiza en la tienda.</p>
         </div>
         <div className="admin-page__actions">
+          <Link to="/admin/inventario/escanear" className="btn btn--dark">
+            Escanear
+          </Link>
+          <Link to="/admin/inventario/etiquetas" className="btn">
+            Etiquetas
+          </Link>
           <Link to="/admin/inventario/categorias" className="btn">
             Categorías
           </Link>
