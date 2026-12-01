@@ -56,6 +56,8 @@ model Product {
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
 
+  movements StockMovement[]
+
   @@index([status])
   @@index([categoryId])
   @@map("products")
@@ -70,19 +72,20 @@ enum Role {
 }
 
 model User {
-  id           Int        @id @default(autoincrement())
+  id           Int             @id @default(autoincrement())
   name         String
   // Se guarda sin espacios y en minúsculas
-  email        String     @unique
+  email        String          @unique
   // scrypt$<sal>$<hash>. Nunca sale de la API.
   passwordHash String
-  role         Role       @default(ADMIN)
+  role         Role            @default(ADMIN)
   // Los usuarios no se borran: la auditoría los referencia
-  isActive     Boolean    @default(true)
+  isActive     Boolean         @default(true)
   lastLoginAt  DateTime?
   auditLogs    AuditLog[]
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  movements    StockMovement[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
 
   @@map("users")
 }
@@ -107,4 +110,45 @@ model AuditLog {
   @@index([createdAt])
   @@index([entityType, entityId])
   @@map("audit_logs")
+}
+
+enum MovementType {
+  ENTRADA
+  SALIDA
+  AJUSTE
+}
+
+// Qué motivo acepta cada tipo: ENTRADA (INVENTARIO_INICIAL, COMPRA, DEVOLUCION),
+// SALIDA (USO_REPARACION, VENTA, MERMA), AJUSTE (CONTEO_FISICO).
+enum MovementReason {
+  INVENTARIO_INICIAL
+  COMPRA
+  DEVOLUCION
+  USO_REPARACION
+  VENTA
+  MERMA
+  CONTEO_FISICO
+}
+
+// La verdad del inventario: la existencia solo cambia con un movimiento.
+// No se editan ni se borran; un error se corrige con el movimiento contrario.
+model StockMovement {
+  id          Int            @id @default(autoincrement())
+  productId   Int
+  product     Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
+  type        MovementType
+  reason      MovementReason
+  // Con signo: +3 entrada, -1 salida, ±n ajuste
+  quantity    Int
+  stockBefore Int
+  stockAfter  Int
+  // Obligatoria en USO_REPARACION, MERMA y CONTEO_FISICO
+  note        String?
+  userId      Int
+  user        User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  createdAt   DateTime       @default(now())
+
+  @@index([productId, createdAt])
+  @@index([createdAt])
+  @@map("stock_movements")
 }
