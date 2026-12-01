@@ -1,7 +1,9 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
   Param,
   ParseIntPipe,
   Patch,
@@ -17,11 +19,11 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UsersService } from './users.service';
 
-// Solo el superusuario administra al personal. No hay DELETE: los usuarios
-// se desactivan, porque la auditoría guarda quién hizo cada cosa.
+// Admins y superusuario entran. El servicio decide qué puede hacer cada uno:
+// el admin solo crea admins y les restablece la contraseña.
 @Controller('admin/users')
 @UseGuards(AuthGuard, RolesGuard)
-@Roles('SUPERADMIN')
+@Roles('ADMIN', 'SUPERADMIN')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
@@ -42,5 +44,16 @@ export class UsersController {
     @Body() dto: UpdateUserDto,
   ) {
     return this.usersService.update(actor, id, dto);
+  }
+
+  // Solo el superusuario elimina. No borra la fila: la auditoría la necesita.
+  @Delete(':id')
+  @HttpCode(204)
+  @Roles('SUPERADMIN')
+  remove(
+    @CurrentUser() actor: SessionUser,
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    return this.usersService.remove(actor, id);
   }
 }

@@ -1,5 +1,6 @@
 import {
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -30,12 +31,20 @@ export class UsersService {
 
   findAll() {
     return this.prisma.user.findMany({
+      // Los eliminados no aparecen (siguen en la base por la auditoría)
+      where: { deletedAt: null },
       select: publicUserSelect,
       orderBy: { name: 'asc' },
     });
   }
 
   async create(actor: SessionUser, dto: CreateUserDto) {
+    // Un admin solo da de alta admins: crear un superusuario sería darse más poder
+    if (actor.role !== 'SUPERADMIN' && dto.role === 'SUPERADMIN') {
+      throw new ForbiddenException(
+        'Solo un superusuario puede crear superusuarios',
+      );
+    }
     const email = normalizeEmail(dto.email);
     const passwordHash = await hashPassword(dto.password);
 
@@ -61,9 +70,24 @@ export class UsersService {
   }
 
   async update(actor: SessionUser, id: number, dto: UpdateUserDto) {
-    const user = await this.prisma.user.findUnique({ where: { id } });
-    if (!user) {
-      throw new NotFoundException(`El usuario ${id} no existe`);
+    const user = await this.findExisting(id);
+
+    // Un admin solo puede restablecer la contraseña de otro admin. Tocar a un
+    // superusuario le permitiría quedarse con su cuenta.
+    if (actor.role !== 'SUPERADMIN') {
+      if (user.role === 'SUPERADMIN') {
+        throw new ForbiddenException('No puedes modificar a un superusuario');
+      }
+      const onlyPassword =
+        dto.password !== undefined &&
+        dto.name === undefined &&
+        dto.role === undefined &&
+        dto.isActive === undefined;
+      if (!onlyPassword) {
+        throw new ForbiddenException(
+          'Solo el superusuario puede hacer este cambio',
+        );
+      }
     }
 
     const deactivating = dto.isActive === false && user.isActive;
@@ -77,16 +101,7 @@ export class UsersService {
       user.role === 'SUPERADMIN' &&
       user.isActive &&
       (deactivating || (dto.role !== undefined && dto.role !== 'SUPERADMIN'));
-    if (losesSuperadmin) {
-      const activeSuperadmins = await this.prisma.user.count({
-        where: { role: 'SUPERADMIN', isActive: true },
-      });
-      if (activeSuperadmins <= 1) {
-        throw new ConflictException(
-          'Debe quedar al menos un superusuario activo',
-        );
-      }
-    }
+    if (losesSuperadmin) await this.ensureAnotherSuperadmin();
 
     const passwordHash = dto.password
       ? await hashPassword(dto.password)
@@ -146,5 +161,56 @@ export class UsersService {
       }
       return updated;
     });
+  }
+
+  // Eliminar = sale de la lista y no vuelve a entrar, pero la fila se queda
+  // para que la auditoría siga diciendo quién hizo cada cosa.
+  async remove(actor: SessionUser, id: number) {
+    const user = await this.findExisting(id);
+    if (id === actor.id) {
+      throw new ConflictException('No puedes eliminarte a ti mismo');
+    }
+    if (user.role === 'SUPERADMIN' && user.isActive) {
+      await this.ensureAnotherSuperadmin();
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id },
+        data: {
+          deletedAt: new Date(),
+          isActive: false,
+          // Libera el correo para poder registrar a alguien más con él
+          email: `eliminado-${id}-${Date.now()}@eliminado.invalid`,
+        },
+      });
+      await this.audit.record(tx, {
+        userId: actor.id,
+        action: 'USER_DELETED',
+        entityType: 'user',
+        entityId: id,
+        summary: `Eliminó a ${user.name} (${user.email})`,
+      });
+    });
+  }
+
+  // Un eliminado cuenta como inexistente para editarlo o eliminarlo otra vez
+  private async findExisting(id: number) {
+    const user = await this.prisma.user.findUnique({ where: { id } });
+    if (!user || user.deletedAt) {
+      throw new NotFoundException(`El usuario ${id} no existe`);
+    }
+    return user;
+  }
+
+  private async ensureAnotherSuperadmin() {
+    const activeSuperadmins = await this.prisma.user.count({
+      where: { role: 'SUPERADMIN', isActive: true },
+    });
+    if (activeSuperadmins <= 1) {
+      throw new ConflictException(
+        'Debe quedar al menos un superusuario activo',
+      );
+    }
   }
 }

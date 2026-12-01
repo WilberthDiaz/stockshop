@@ -416,3 +416,41 @@ td > .badge:first-child {
   padding-top: 0;
   background: var(--color-surface);
 }
+
+/* Acciones peligrosas (eliminar) */
+.btn--danger {
+  border-color: var(--color-action);
+  color: var(--color-action);
+}
+
+.btn--danger:hover {
+  background: var(--color-danger-bg);
+}
+
+.btn--danger-solid {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-dark);
+}
+
+.btn--danger-solid:hover {
+  background: var(--color-action-hover);
+}
+
+/* Confirmación dentro de la fila */
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--color-action);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-bg);
+}
+
+.confirm__buttons {
+  display: flex;
+  gap: var(--space-2);
+}

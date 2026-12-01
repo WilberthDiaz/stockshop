@@ -82,6 +82,9 @@ model User {
   // Los usuarios no se borran: la auditoría los referencia
   isActive     Boolean         @default(true)
   lastLoginAt  DateTime?
+  // Eliminado por el superusuario: sale de la lista y no entra, pero su
+  // historial sigue en la auditoría (por eso no se borra la fila)
+  deletedAt    DateTime?
   auditLogs    AuditLog[]
   movements    StockMovement[]
   createdAt    DateTime        @default(now())

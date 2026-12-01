@@ -49,11 +49,8 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <Navigate to="/admin/inventario" replace /> },
           { path: 'inventario', element: <AdminHomePage /> },
-          // Usuarios: solo el superusuario
-          {
-            element: <RequireAuth roles={['SUPERADMIN']} />,
-            children: [{ path: 'usuarios', element: <UsersPage /> }],
-          },
+          // Usuarios: entran admins y superusuario; cada quien ve sus acciones
+          { path: 'usuarios', element: <UsersPage /> },
         ],
       },
     ],

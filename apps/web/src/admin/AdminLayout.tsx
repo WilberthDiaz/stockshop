@@ -17,7 +17,7 @@ const MENU: MenuItem[] = [
   { label: 'Ventas' },
   { label: 'Ver la tienda', to: '/' },
   { label: 'Proveedores' },
-  { label: 'Usuarios', to: '/admin/usuarios', roles: ['SUPERADMIN'] },
+  { label: 'Usuarios', to: '/admin/usuarios' },
   { label: 'Auditoría', roles: ['SUPERADMIN'] },
 ]
 

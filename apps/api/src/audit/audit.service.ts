@@ -1,13 +1,20 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
 
-// La Parte 2 agrega PRODUCT_*, CATEGORY_* y STOCK_MOVEMENT
 export type AuditAction =
   | 'LOGIN'
   | 'USER_CREATED'
   | 'USER_UPDATED'
   | 'USER_DEACTIVATED'
-  | 'USER_PASSWORD_RESET';
+  | 'USER_PASSWORD_RESET'
+  | 'USER_DELETED'
+  | 'STOCK_MOVEMENT'
+  | 'PRODUCT_CREATED'
+  | 'PRODUCT_UPDATED'
+  | 'PRODUCT_DELETED'
+  | 'CATEGORY_CREATED'
+  | 'CATEGORY_UPDATED'
+  | 'CATEGORY_DELETED';
 
 export interface AuditEntry {
   userId: number;

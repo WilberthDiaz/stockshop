@@ -53,3 +53,12 @@ export function useUpdateUser() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: usersKey }),
   })
 }
+
+// Solo el superusuario: la persona sale de la lista y ya no entra
+export function useDeleteUser() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: number) => apiSend<void>('DELETE', `/admin/users/${id}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: usersKey }),
+  })
+}
