@@ -2,9 +2,9 @@
 // Docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider     = "prisma-client"
-  output       = "../src/generated/prisma"
-  moduleFormat = "cjs"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
   // Imports sin ".js" para que funcionen igual en Nest, Jest y ts-node
   importFileExtension = ""
 }
@@ -59,4 +59,52 @@ model Product {
   @@index([status])
   @@index([categoryId])
   @@map("products")
+}
+
+// SUPERADMIN: el dueño (crea usuarios, ve la auditoría).
+// ADMIN: personal del taller (inventario). CUSTOMER: clientes, para después.
+enum Role {
+  SUPERADMIN
+  ADMIN
+  CUSTOMER
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  name         String
+  // Se guarda sin espacios y en minúsculas
+  email        String     @unique
+  // scrypt$<sal>$<hash>. Nunca sale de la API.
+  passwordHash String
+  role         Role       @default(ADMIN)
+  // Los usuarios no se borran: la auditoría los referencia
+  isActive     Boolean    @default(true)
+  lastLoginAt  DateTime?
+  auditLogs    AuditLog[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@map("users")
+}
+
+// Quién hizo qué. Se escribe en la misma transacción que la acción.
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  // LOGIN, USER_CREATED, PRODUCT_UPDATED, STOCK_MOVEMENT…
+  action     String
+  // "user" | "product" | "category" | "movement"
+  entityType String
+  entityId   Int?
+  // Texto listo para mostrar: "Creó al usuario María (maria@taller.com)"
+  summary    String
+  // { campo: { from, to } }. Nunca contraseñas.
+  changes    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@index([entityType, entityId])
+  @@map("audit_logs")
 }
