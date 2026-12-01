@@ -14,12 +14,19 @@ export type AuditAction =
   | 'PRODUCT_DELETED'
   | 'CATEGORY_CREATED'
   | 'CATEGORY_UPDATED'
-  | 'CATEGORY_DELETED';
+  | 'CATEGORY_DELETED'
+  | 'EMPLOYEE_CREATED'
+  | 'EMPLOYEE_UPDATED'
+  | 'PAYROLL_WEEK_CREATED'
+  | 'PAYROLL_WEEK_CLOSED'
+  | 'PAYROLL_WEEK_REOPENED'
+  | 'PAYROLL_LINE_UPDATED';
 
 export interface AuditEntry {
   userId: number;
   action: AuditAction;
-  entityType: 'user' | 'product' | 'category' | 'movement';
+  entityType:
+    'user' | 'product' | 'category' | 'movement' | 'employee' | 'payroll';
   entityId?: number;
   // Texto en español listo para mostrar en la auditoría
   summary: string;

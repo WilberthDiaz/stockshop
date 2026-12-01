@@ -7,6 +7,7 @@ import { AuditModule } from './audit/audit.module';
 import { AuthModule } from './auth/auth.module';
 import { CategoriesModule } from './categories/categories.module';
 import { MovementsModule } from './movements/movements.module';
+import { PayrollModule } from './payroll/payroll.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ProductsModule } from './products/products.module';
 import { StoreModule } from './store/store.module';
@@ -27,6 +28,7 @@ import { UsersModule } from './users/users.module';
     CategoriesModule,
     ProductsModule,
     MovementsModule,
+    PayrollModule,
     StoreModule,
     UsersModule,
   ],

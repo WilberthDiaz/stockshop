@@ -18,6 +18,14 @@ const ACTIONS_BY_GROUP: Record<AuditGroup, AuditAction[]> = {
   products: ['PRODUCT_CREATED', 'PRODUCT_UPDATED', 'PRODUCT_DELETED'],
   movements: ['STOCK_MOVEMENT'],
   categories: ['CATEGORY_CREATED', 'CATEGORY_UPDATED', 'CATEGORY_DELETED'],
+  payroll: [
+    'EMPLOYEE_CREATED',
+    'EMPLOYEE_UPDATED',
+    'PAYROLL_WEEK_CREATED',
+    'PAYROLL_WEEK_CLOSED',
+    'PAYROLL_WEEK_REOPENED',
+    'PAYROLL_LINE_UPDATED',
+  ],
 };
 
 // El taller está en México (UTC-6, sin horario de verano desde 2022):

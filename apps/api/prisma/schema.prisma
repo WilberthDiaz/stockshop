@@ -155,3 +155,103 @@ model StockMovement {
   @@index([createdAt])
   @@map("stock_movements")
 }
+
+// ---------- Nómina semanal ----------
+// Montos en centavos (enteros) y tarifas por minuto en milésimas de peso
+// (0.83 $/min → 830): así el cálculo cuadra al centavo con el Excel.
+
+// Los empleados NO son usuarios del panel: no inician sesión.
+model Employee {
+  id               Int           @id @default(autoincrement())
+  name             String
+  position         String
+  // Salario de la semana (centavos). Ej. 145208 = $1,452.08
+  weeklySalary     Int
+  // Solo informativo en el recibo (centavos)
+  dailySalary      Int
+  // Pago por minuto de tiempo extra (milésimas de peso)
+  overtimeRate     Int
+  // Descuento por minuto de retardo (milésimas de peso)
+  lateRate         Int
+  // Descuento por falta (centavos). Hoy 0 para todos, como en el Excel.
+  absenceCost      Int           @default(0)
+  curp             String?
+  socialSecurityNo String?
+  // Dar de baja = active false (no se borra: las nóminas lo referencian)
+  active           Boolean       @default(true)
+  lines            PayrollLine[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@map("employees")
+}
+
+enum PayrollStatus {
+  OPEN
+  CLOSED
+}
+
+model PayrollWeek {
+  id         Int           @id @default(autoincrement())
+  // Lunes de la semana (fecha sin hora)
+  startDate  DateTime      @unique @db.Date
+  // Domingo de la semana
+  endDate    DateTime      @db.Date
+  status     PayrollStatus @default(OPEN)
+  closedAt   DateTime?
+  closedById Int?
+  lines      PayrollLine[]
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@map("payroll_weeks")
+}
+
+model PayrollLine {
+  id               Int         @id @default(autoincrement())
+  weekId           Int
+  week             PayrollWeek @relation(fields: [weekId], references: [id], onDelete: Cascade)
+  employeeId       Int
+  employee         Employee    @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  // Copia de lo que tenía el empleado al crear la semana: si después
+  // cambian sus tarifas, las semanas pasadas no se mueven.
+  weeklySalary     Int
+  dailySalary      Int
+  overtimeRate     Int
+  lateRate         Int
+  absenceCost      Int
+  // Lo que se captura cada semana
+  notWorked        Boolean     @default(false)
+  days             Int         @default(7)
+  overtimeMinutes  Int         @default(0)
+  bonus            Int         @default(0)
+  proportionalPay  Int         @default(0)
+  lateMinutes      Int         @default(0)
+  absences         Int         @default(0)
+  advance          Int         @default(0)
+  imss             Int         @default(0)
+  isr              Int         @default(0)
+  comments         String?
+  // Calculado por la API (centavos)
+  overtimePay      Int         @default(0)
+  lateDeduction    Int         @default(0)
+  absenceDeduction Int         @default(0)
+  totalPerceptions Int         @default(0)
+  totalDeductions  Int         @default(0)
+  netPay           Int         @default(0)
+  updatedAt        DateTime    @updatedAt
+
+  @@unique([weekId, employeeId])
+  @@map("payroll_lines")
+}
+
+// Encabezado de los recibos (una sola fila, id = 1). Vive en la base,
+// no en el código: el repositorio es público.
+model ReceiptSettings {
+  id           Int      @id @default(1)
+  businessName String   @default("")
+  ownerLine    String   @default("")
+  updatedAt    DateTime @updatedAt
+
+  @@map("receipt_settings")
+}

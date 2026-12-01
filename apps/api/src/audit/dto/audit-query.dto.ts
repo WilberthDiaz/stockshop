@@ -8,6 +8,7 @@ export const AUDIT_GROUPS = [
   'products',
   'movements',
   'categories',
+  'payroll',
 ] as const;
 export type AuditGroup = (typeof AUDIT_GROUPS)[number];
 
