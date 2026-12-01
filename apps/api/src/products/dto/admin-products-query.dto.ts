@@ -1,6 +1,6 @@
-import { Transform, Type } from 'class-transformer';
+import { Type } from 'class-transformer';
 import {
-  IsBoolean,
+  IsIn,
   IsEnum,
   IsInt,
   IsOptional,
@@ -10,7 +10,7 @@ import {
 import { PaginationQueryDto } from '../../common/pagination';
 import { ProductStatus } from '../../generated/prisma/client';
 
-// GET /admin/products?search=cargador&status=PUBLISHED&lowStock=true&page=1
+// GET /admin/products?search=cargador&status=PUBLISHED&stock=low&page=1
 export class AdminProductsQueryDto extends PaginationQueryDto {
   // Busca en nombre y SKU
   @IsOptional()
@@ -27,9 +27,8 @@ export class AdminProductsQueryDto extends PaginationQueryDto {
   @IsEnum(ProductStatus)
   status?: ProductStatus;
 
-  // Solo productos con stock igual o menor a su minStock
+  // low: hay piezas pero igual o menos que su mínimo · out: agotados
   @IsOptional()
-  @Transform(({ value }) => value === 'true' || value === true)
-  @IsBoolean()
-  lowStock?: boolean;
+  @IsIn(['low', 'out'], { message: 'stock debe ser low u out' })
+  stock?: 'low' | 'out';
 }
