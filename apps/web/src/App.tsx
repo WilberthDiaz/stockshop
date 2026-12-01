@@ -1,7 +1,9 @@
 import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
-import { AdminHomePage } from './admin/AdminHomePage'
 import { AdminLayout } from './admin/AdminLayout'
+import { CategoriesPage } from './admin/inventory/CategoriesPage'
+import { InventoryPage } from './admin/inventory/InventoryPage'
+import { ProductFormPage } from './admin/inventory/ProductFormPage'
 import { UsersPage } from './admin/users/UsersPage'
 import { ApiError } from './api/client'
 import { meKey } from './auth/auth'
@@ -48,7 +50,10 @@ const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { index: true, element: <Navigate to="/admin/inventario" replace /> },
-          { path: 'inventario', element: <AdminHomePage /> },
+          { path: 'inventario', element: <InventoryPage /> },
+          { path: 'inventario/nuevo', element: <ProductFormPage /> },
+          { path: 'inventario/categorias', element: <CategoriesPage /> },
+          { path: 'inventario/:id', element: <ProductFormPage /> },
           // Usuarios: entran admins y superusuario; cada quien ve sus acciones
           { path: 'usuarios', element: <UsersPage /> },
         ],

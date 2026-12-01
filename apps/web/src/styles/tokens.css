@@ -25,6 +25,10 @@
   --overlay-on-dark: rgb(255 255 255 / 0.08);
   --overlay-on-dark-strong: rgb(255 255 255 / 0.12);
   --border-on-dark: rgb(255 255 255 / 0.5);
+  /* Sombras y velos sobre el navy de la marca */
+  --shadow-raised: 0 24px 60px rgb(1 15 54 / 0.35);
+  --shadow-subtle: 0 1px 3px rgb(1 15 54 / 0.15);
+  --backdrop: rgb(1 15 54 / 0.55);
 
   /* Espacios (múltiplos de 4 px) */
   --space-1: 4px;
