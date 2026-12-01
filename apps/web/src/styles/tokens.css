@@ -18,6 +18,9 @@
   --color-danger-bg: var(--red-tint);
   --color-on-dark: #fff;
   --color-focus: var(--focus);
+  /* Éxito (Activo, guardado): no hay verde en la paleta de la marca */
+  --color-success: #1f6b47;
+  --color-success-bg: #e3f3ea;
   /* Capas claras sobre fondos oscuros (menú del admin) */
   --overlay-on-dark: rgb(255 255 255 / 0.08);
   --overlay-on-dark-strong: rgb(255 255 255 / 0.12);

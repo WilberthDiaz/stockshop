@@ -2,6 +2,7 @@ import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-qu
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import { AdminHomePage } from './admin/AdminHomePage'
 import { AdminLayout } from './admin/AdminLayout'
+import { UsersPage } from './admin/users/UsersPage'
 import { ApiError } from './api/client'
 import { meKey } from './auth/auth'
 import { RequireAuth } from './auth/RequireAuth'
@@ -48,6 +49,11 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <Navigate to="/admin/inventario" replace /> },
           { path: 'inventario', element: <AdminHomePage /> },
+          // Usuarios: solo el superusuario
+          {
+            element: <RequireAuth roles={['SUPERADMIN']} />,
+            children: [{ path: 'usuarios', element: <UsersPage /> }],
+          },
         ],
       },
     ],

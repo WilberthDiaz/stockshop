@@ -234,3 +234,185 @@ a.admin-nav__link:hover {
     padding: var(--space-5) var(--gutter);
   }
 }
+
+/* ---------- Bloques del admin (los reusa Inventario en la Parte 2) ---------- */
+.panel {
+  margin-bottom: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.panel__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: var(--color-brand-deep);
+}
+
+.panel__note {
+  color: var(--color-text-soft);
+}
+
+.form-ok {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.panel .form-error {
+  margin-top: var(--space-3);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-brand);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-brand);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--color-surface-alt);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.btn--primary {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-dark);
+}
+
+.btn--primary:hover {
+  border-color: var(--color-action-hover);
+  background: var(--color-action-hover);
+}
+
+.btn--small {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  font-size: var(--step--1);
+}
+
+/* Etiquetas de estado */
+.badge {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+td > .badge:first-child {
+  margin-left: 0;
+}
+
+.badge--ok {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge--off {
+  background: var(--color-surface-alt);
+  color: var(--color-text-soft);
+}
+
+.badge--soft {
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+/* Formulario de alta: se acomoda en columnas según el ancho */
+.user-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.inline-form .field {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+
+/* Tablas: en pantallas chicas se deslizan de lado sin romper la página */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.data-table th {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.data-table__strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* La celda sigue siendo celda; los botones van en un contenedor flex */
+.data-table__actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.data-table__buttons {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.data-table__row--off td {
+  color: var(--color-text-soft);
+}
+
+.data-table__detail td {
+  border-top: 0;
+  padding-top: 0;
+  background: var(--color-surface);
+}
