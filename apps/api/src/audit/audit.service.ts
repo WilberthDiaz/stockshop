@@ -1,0 +1,44 @@
+import { Injectable } from '@nestjs/common';
+import { Prisma } from '../generated/prisma/client';
+
+// La Parte 2 agrega PRODUCT_*, CATEGORY_* y STOCK_MOVEMENT
+export type AuditAction =
+  | 'LOGIN'
+  | 'USER_CREATED'
+  | 'USER_UPDATED'
+  | 'USER_DEACTIVATED'
+  | 'USER_PASSWORD_RESET';
+
+export interface AuditEntry {
+  userId: number;
+  action: AuditAction;
+  entityType: 'user' | 'product' | 'category' | 'movement';
+  entityId?: number;
+  // Texto en español listo para mostrar en la auditoría
+  summary: string;
+  changes?: Record<string, { from: unknown; to: unknown }>;
+}
+
+// Llaves que jamás deben quedar escritas en la bitácora
+const SECRET_KEYS = new Set(['passwordHash', 'password']);
+
+@Injectable()
+export class AuditService {
+  // Recibe el cliente de la transacción (tx) para que la acción y su registro
+  // se guarden juntos: si uno falla, no se guarda ninguno.
+  async record(tx: Prisma.TransactionClient, entry: AuditEntry): Promise<void> {
+    const { changes, ...rest } = entry;
+    const safeChanges = Object.fromEntries(
+      Object.entries(changes ?? {}).filter(([key]) => !SECRET_KEYS.has(key)),
+    );
+
+    await tx.auditLog.create({
+      data: {
+        ...rest,
+        ...(Object.keys(safeChanges).length > 0 && {
+          changes: safeChanges as Prisma.InputJsonObject,
+        }),
+      },
+    });
+  }
+}
