@@ -13,6 +13,15 @@ import { computeLine } from './payroll-math';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// Lo que el recibo necesita del empleado (CURP y NSS aunque estén vacíos)
+const employeeSelect = {
+  id: true,
+  name: true,
+  position: true,
+  curp: true,
+  socialSecurityNo: true,
+} as const;
+
 // Campos que se capturan; los de dinero se muestran en pesos en la auditoría
 const CAPTURE_FIELDS = [
   'notWorked',
@@ -122,7 +131,7 @@ export class PayrollService {
       include: {
         lines: {
           include: {
-            employee: { select: { id: true, name: true, position: true } },
+            employee: { select: employeeSelect },
           },
           orderBy: { employee: { name: 'asc' } },
         },
@@ -149,7 +158,7 @@ export class PayrollService {
     const line = await this.prisma.payrollLine.findUnique({
       where: { id: lineId },
       include: {
-        employee: { select: { id: true, name: true, position: true } },
+        employee: { select: employeeSelect },
       },
     });
     if (!line || line.weekId !== weekId) {
@@ -181,7 +190,7 @@ export class PayrollService {
           ...totals,
         },
         include: {
-          employee: { select: { id: true, name: true, position: true } },
+          employee: { select: employeeSelect },
         },
       });
       await this.audit.record(tx, {

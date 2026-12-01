@@ -141,6 +141,10 @@ function Receipt({
           <dd>{today}</dd>
           <dt>Nombre</dt>
           <dd>{line.employee.name}</dd>
+          <dt>CURP</dt>
+          <dd>{line.employee.curp || '—'}</dd>
+          <dt>Núm. SS</dt>
+          <dd>{line.employee.socialSecurityNo || '—'}</dd>
         </dl>
       </header>
 
@@ -164,6 +168,9 @@ function Receipt({
           <tbody>
             <tr><td>Retención IMSS</td><td>{money(line.imss)}</td></tr>
             <tr><td>Retención ISR</td><td>{money(line.isr)}</td></tr>
+            {/* Todavía no se capturan: van en $0, como en el Excel, para que el formato no cambie */}
+            <tr><td>Subsidio para el empleo</td><td>{money(0)}</td></tr>
+            <tr><td>INFONAVIT</td><td>{money(0)}</td></tr>
             <tr><td>Anticipo</td><td>{money(line.advance)}</td></tr>
             <tr><td>Faltas ({line.absences})</td><td>{money(line.absenceDeduction)}</td></tr>
             <tr><td>Retardos ({line.lateMinutes} min)</td><td>{money(line.lateDeduction)}</td></tr>

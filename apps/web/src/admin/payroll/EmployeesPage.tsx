@@ -133,6 +133,8 @@ function EmployeeForm({ employee, onDone }: { employee?: Employee; onDone: () =>
       overtimeRate: toMilli(get('overtimeRate')),
       lateRate: toMilli(get('lateRate')),
       absenceCost: toCents(get('absenceCost')),
+      curp: get('curp').toUpperCase() || undefined,
+      socialSecurityNo: get('socialSecurityNo') || undefined,
       ...(employee && { active: form.get('active') === 'on' }),
     }
     save.mutate({ id: employee?.id, input }, { onSuccess: onDone })
@@ -169,6 +171,26 @@ function EmployeeForm({ employee, onDone }: { employee?: Employee; onDone: () =>
         <label className="field">
           <span className="field__label">Descuento por falta ($)</span>
           <input className="field__input" name="absenceCost" type="number" min="0" step="0.01" defaultValue={employee ? centsToInput(employee.absenceCost) : '0.00'} />
+        </label>
+        <label className="field">
+          <span className="field__label">CURP (opcional)</span>
+          <input
+            className="field__input"
+            name="curp"
+            maxLength={18}
+            defaultValue={employee?.curp ?? ''}
+            style={{ textTransform: 'uppercase' }}
+          />
+        </label>
+        <label className="field">
+          <span className="field__label">Núm. de seguro social (opcional)</span>
+          <input
+            className="field__input"
+            name="socialSecurityNo"
+            maxLength={20}
+            inputMode="numeric"
+            defaultValue={employee?.socialSecurityNo ?? ''}
+          />
         </label>
         {employee && (
           <label className="field field--check">

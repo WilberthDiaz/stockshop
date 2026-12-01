@@ -32,7 +32,13 @@ export interface PayrollLine {
   id: number
   weekId: number
   employeeId: number
-  employee: { id: number; name: string; position: string }
+  employee: {
+    id: number
+    name: string
+    position: string
+    curp: string | null
+    socialSecurityNo: string | null
+  }
   weeklySalary: number
   dailySalary: number
   overtimeRate: number
