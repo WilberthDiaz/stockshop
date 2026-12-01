@@ -7,7 +7,8 @@ services:
       POSTGRES_PASSWORD: stockshop123
       POSTGRES_DB: stockshop
     ports:
-      - "5432:5432"
+      # 5433 en tu PC para no chocar con el Postgres instalado en Windows (usa 5432)
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 

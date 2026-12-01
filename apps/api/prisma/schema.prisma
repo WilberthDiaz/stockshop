@@ -1,0 +1,62 @@
+// Esquema de la base de datos de StockShop.
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+  // Imports sin ".js" para que funcionen igual en Nest, Jest y ts-node
+  importFileExtension = ""
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// DRAFT: solo lo ve el admin. PUBLISHED: aparece en la tienda.
+// ARCHIVED: ya no se vende, pero se conserva para el historial.
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("categories")
+}
+
+model Product {
+  id          Int           @id @default(autoincrement())
+  sku         String        @unique
+  name        String
+  slug        String        @unique
+  description String?
+  imageUrl    String?
+  // Características que ve el cliente (marca, voltaje, compatibilidad…):
+  // lista de { label, value }. Ej. [{ "label": "Voltaje", "value": "115 V" }]
+  specs       Json?
+  // Lo que te costó a ti. Nunca se envía a la tienda pública.
+  cost        Decimal       @db.Decimal(10, 2)
+  // Precio de venta al cliente.
+  price       Decimal       @db.Decimal(10, 2)
+  stock       Int           @default(0)
+  // Si el stock llega a este número o menos, se avisa al admin.
+  minStock    Int           @default(5)
+  status      ProductStatus @default(DRAFT)
+  categoryId  Int?
+  category    Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status])
+  @@index([categoryId])
+  @@map("products")
+}

@@ -1,0 +1,101 @@
+# Peticiones de ejemplo para probar la API.
+# En VS Code instala la extensión "REST Client" y da clic en "Send Request" sobre cada una.
+
+@api = http://localhost:3001
+
+### Salud de la API y la base de datos
+GET {{api}}/health
+
+### ---------- Categorías (admin) ----------
+
+### Listar categorías (incluye cuántos productos tiene cada una)
+GET {{api}}/admin/categories
+
+### Crear categoría (el slug se genera solo si no lo mandas)
+POST {{api}}/admin/categories
+Content-Type: application/json
+
+{
+  "name": "Ropa Deportiva",
+  "description": "Playeras, shorts y accesorios"
+}
+
+### Editar categoría
+PATCH {{api}}/admin/categories/1
+Content-Type: application/json
+
+{
+  "description": "Gadgets y accesorios"
+}
+
+### Borrar categoría (sus productos quedan sin categoría)
+DELETE {{api}}/admin/categories/3
+
+### ---------- Productos (admin) ----------
+
+### Listar productos (paginado: 12 por página por defecto, máximo 50)
+GET {{api}}/admin/products?page=1&limit=12
+
+### Buscar por nombre o SKU (ignora acentos y mayúsculas)
+GET {{api}}/admin/products?search=cargador
+
+### Filtrar por estado y categoría
+GET {{api}}/admin/products?status=DRAFT&categoryId=2
+
+### Productos con stock bajo (stock <= minStock)
+GET {{api}}/admin/products?lowStock=true
+
+### Ver un producto
+GET {{api}}/admin/products/1
+
+### Crear producto
+POST {{api}}/admin/products
+Content-Type: application/json
+
+{
+  "sku": "ROP-001",
+  "name": "Playera Dry-Fit",
+  "cost": 90,
+  "price": 199.5,
+  "stock": 30,
+  "minStock": 5,
+  "categoryId": 1
+}
+
+### Editar precio y publicar en la tienda
+PATCH {{api}}/admin/products/3
+Content-Type: application/json
+
+{
+  "price": 379,
+  "status": "PUBLISHED"
+}
+
+### Cambiar las características de un producto (reemplaza la lista completa; [] la borra)
+PATCH {{api}}/admin/products/1
+Content-Type: application/json
+
+{
+  "specs": [
+    { "label": "Voltaje", "value": "115 V" },
+    { "label": "Compatibilidad", "value": "Refrigeradores de 1 puerta" }
+  ]
+}
+
+### Borrar producto
+DELETE {{api}}/admin/products/4
+
+### ---------- Tienda pública ----------
+### Solo productos publicados con stock. Nunca incluye cost ni minStock.
+
+### Catálogo
+GET {{api}}/store/products
+
+### Buscar, filtrar por categoría y ordenar (newest | price_asc | price_desc)
+GET {{api}}/store/products?search=audifonos&category=electronica&sort=price_asc
+
+### Detalle de un producto por su slug
+GET {{api}}/store/products/audifonos-inalambricos
+
+### Categorías con productos disponibles
+GET {{api}}/store/categories

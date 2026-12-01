@@ -1,0 +1,6 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+# Cliente generado por Prisma (se regenera con `prisma generate`)
+/src/generated/prisma
