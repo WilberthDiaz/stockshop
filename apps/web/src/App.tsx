@@ -1,7 +1,10 @@
 import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
+import { AdminHomePage } from './admin/AdminHomePage'
+import { AdminLayout } from './admin/AdminLayout'
 import { ApiError } from './api/client'
 import { meKey } from './auth/auth'
+import { RequireAuth } from './auth/RequireAuth'
 import { CartProvider } from './cart/CartProvider'
 import { Layout } from './components/Layout'
 import { CartPage } from './pages/CartPage'
@@ -35,6 +38,20 @@ const queryClient: QueryClient = new QueryClient({
 const router = createBrowserRouter([
   // El login va fuera del Layout de la tienda: pantalla propia, sin encabezado
   { path: '/login', element: <LoginPage /> },
+  // Panel de admin: solo personal con sesión (ADMIN o SUPERADMIN)
+  {
+    path: '/admin',
+    element: <RequireAuth roles={['ADMIN', 'SUPERADMIN']} />,
+    children: [
+      {
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <Navigate to="/admin/inventario" replace /> },
+          { path: 'inventario', element: <AdminHomePage /> },
+        ],
+      },
+    ],
+  },
   {
     element: <Layout />,
     children: [

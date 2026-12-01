@@ -18,6 +18,10 @@
   --color-danger-bg: var(--red-tint);
   --color-on-dark: #fff;
   --color-focus: var(--focus);
+  /* Capas claras sobre fondos oscuros (menú del admin) */
+  --overlay-on-dark: rgb(255 255 255 / 0.08);
+  --overlay-on-dark-strong: rgb(255 255 255 / 0.12);
+  --border-on-dark: rgb(255 255 255 / 0.5);
 
   /* Espacios (múltiplos de 4 px) */
   --space-1: 4px;
