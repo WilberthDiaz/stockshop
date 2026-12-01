@@ -149,3 +149,20 @@ describe('MovementsService.register', () => {
     );
   });
 });
+
+describe('MovementsService.findByProduct', () => {
+  it('404 si el producto no existe (no una lista vacía)', async () => {
+    const prisma = {
+      product: { findUnique: jest.fn().mockResolvedValue(null) },
+      stockMovement: { findMany: jest.fn(), count: jest.fn() },
+      $transaction: jest.fn(),
+    };
+    const service = new MovementsService(
+      prisma as unknown as PrismaService,
+      { record: jest.fn() } as unknown as AuditService,
+    );
+    await expect(
+      service.findByProduct(999, { page: 1, limit: 10 }),
+    ).rejects.toThrow(new NotFoundException('El producto 999 no existe'));
+  });
+});

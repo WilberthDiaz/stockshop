@@ -93,6 +93,14 @@ export class MovementsService {
 
   // Historial de una pieza, del más reciente al más viejo
   async findByProduct(productId: number, query: PaginationQueryDto) {
+    // Un producto que no existe responde 404, no una lista vacía
+    const product = await this.prisma.product.findUnique({
+      where: { id: productId },
+      select: { id: true },
+    });
+    if (!product) {
+      throw new NotFoundException(`El producto ${productId} no existe`);
+    }
     const where = { productId };
     const [data, total] = await this.prisma.$transaction([
       this.prisma.stockMovement.findMany({

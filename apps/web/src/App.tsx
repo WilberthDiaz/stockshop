@@ -2,6 +2,7 @@ import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-qu
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import { AuditPage } from './admin/audit/AuditPage'
 import { AdminLayout } from './admin/AdminLayout'
+import { AdminNotFoundPage } from './admin/AdminNotFoundPage'
 import { EmployeesPage } from './admin/payroll/EmployeesPage'
 import { PayrollListPage } from './admin/payroll/PayrollListPage'
 import { PayrollReceiptsPage } from './admin/payroll/PayrollReceiptsPage'
@@ -71,6 +72,8 @@ const router = createBrowserRouter([
             element: <RequireAuth roles={['SUPERADMIN']} />,
             children: [{ path: 'auditoria', element: <AuditPage /> }],
           },
+          // Cualquier otra dirección bajo /admin: "no encontrada" dentro del panel
+          { path: '*', element: <AdminNotFoundPage /> },
         ],
       },
     ],
