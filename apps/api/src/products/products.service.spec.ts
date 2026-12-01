@@ -187,3 +187,61 @@ describe('ProductsService', () => {
     expect(prisma.product.findMany.mock.calls[1][0].where.stock).toEqual(0);
   });
 });
+
+describe('ProductsService.lookup (lector de código de barras)', () => {
+  const prisma: Record<string, any> = {
+    product: { findFirst: jest.fn() },
+  };
+  const service = new ProductsService(
+    prisma as never,
+    { record: jest.fn() } as never,
+  );
+
+  beforeEach(() => jest.clearAllMocks());
+
+  it('busca por código de barras o por SKU sin importar mayúsculas, sin espacios', async () => {
+    prisma.product.findFirst.mockResolvedValue({ id: 7, sku: 'REF-BIM01' });
+    await service.lookup('  7501234567890 ');
+    expect(prisma.product.findFirst.mock.calls[0][0].where).toEqual({
+      OR: [
+        { barcode: '7501234567890' },
+        { sku: { equals: '7501234567890', mode: 'insensitive' } },
+      ],
+    });
+  });
+
+  it('404 si ningún producto tiene ese código', async () => {
+    prisma.product.findFirst.mockResolvedValue(null);
+    await expect(service.lookup('XYZ')).rejects.toThrow(
+      'No hay ningún producto con el código XYZ',
+    );
+  });
+});
+
+describe('ProductsService.barcodeSvg (etiquetas)', () => {
+  const prisma: Record<string, any> = { product: { findUnique: jest.fn() } };
+  const service = new ProductsService(
+    prisma as never,
+    { record: jest.fn() } as never,
+  );
+
+  it('dibuja el código de fábrica cuando existe', async () => {
+    prisma.product.findUnique.mockResolvedValue({
+      id: 7,
+      sku: 'REF-BIM01',
+      barcode: '7501234567890',
+    });
+    const svg = await service.barcodeSvg(7);
+    expect(svg.startsWith('<svg')).toBe(true);
+    expect(svg).toContain('7501234567890');
+  });
+
+  it('si no tiene código de fábrica, dibuja el SKU', async () => {
+    prisma.product.findUnique.mockResolvedValue({
+      id: 7,
+      sku: 'REF-BIM01',
+      barcode: null,
+    });
+    expect(await service.barcodeSvg(7)).toContain('REF-BIM01');
+  });
+});

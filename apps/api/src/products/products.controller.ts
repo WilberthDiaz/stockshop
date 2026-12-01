@@ -4,6 +4,7 @@ import {
   Delete,
   HttpCode,
   Get,
+  Header,
   Param,
   ParseIntPipe,
   Patch,
@@ -36,6 +37,21 @@ export class ProductsController {
   @Get()
   findAll(@Query() query: AdminProductsQueryDto) {
     return this.productsService.findAll(query);
+  }
+
+  // Lector de código de barras: GET /admin/products/lookup?code=7501234567890
+  // (va antes de ':id' para que 'lookup' no se lea como id)
+  @Get('lookup')
+  lookup(@Query('code') code = '') {
+    return this.productsService.lookup(code);
+  }
+
+  // Imagen del código de barras para imprimir etiquetas
+  @Get(':id/barcode.svg')
+  @Header('Content-Type', 'image/svg+xml')
+  @Header('Cache-Control', 'no-store')
+  barcodeSvg(@Param('id', ParseIntPipe) id: number) {
+    return this.productsService.barcodeSvg(id);
   }
 
   // Las 4 cifras de Inventario. Va antes de ':id' para que 'summary' no se lea como id

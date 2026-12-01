@@ -1,4 +1,4 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   IsArray,
@@ -35,6 +35,17 @@ export class CreateProductDto {
     message: 'sku debe tener 3 a 30 caracteres: mayúsculas, números o guiones',
   })
   sku: string;
+
+  // Código de fábrica para el lector (EAN/UPC…). Se guarda sin espacios.
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() || undefined : value,
+  )
+  @Matches(/^[A-Za-z0-9._/+-]{1,64}$/, {
+    message:
+      'El código de barras solo lleva letras, números y - . / + _ (hasta 64)',
+  })
+  barcode?: string;
 
   @IsString()
   @IsNotEmpty()

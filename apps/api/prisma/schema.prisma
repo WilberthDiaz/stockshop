@@ -36,6 +36,8 @@ model Category {
 model Product {
   id          Int           @id @default(autoincrement())
   sku         String        @unique
+  // Código de fábrica (EAN/UPC…) para el lector. Distinto del SKU; opcional.
+  barcode     String?       @unique
   name        String
   slug        String        @unique
   description String?

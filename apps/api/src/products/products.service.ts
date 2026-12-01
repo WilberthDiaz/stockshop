@@ -3,6 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import bwipjs from 'bwip-js';
 import { AuditService } from '../audit/audit.service';
 import { SessionUser } from '../auth/session-user';
 import { pageArgs, paginate } from '../common/pagination';
@@ -26,6 +27,7 @@ const pieces = (n: number) => (n === 1 ? '1 pieza' : `${n} piezas`);
 // Campos que se comparan al editar para la auditoría (stock no: va por movimientos)
 const TRACKED_FIELDS = [
   'sku',
+  'barcode',
   'name',
   'slug',
   'description',
@@ -104,6 +106,8 @@ export class ProductsService {
         OR: [
           { name: { contains: query.search, mode: 'insensitive' } },
           { sku: { contains: query.search, mode: 'insensitive' } },
+          // Escanear en el buscador encuentra por código de fábrica
+          { barcode: query.search.trim() },
           ...slugSearch(query.search),
         ],
       }),
@@ -139,6 +143,40 @@ export class ProductsService {
       }),
     ]);
     return { total, lowStock, outOfStock, published };
+  }
+
+  // Código de barras Code 128 para la etiqueta: el de fábrica o, si no hay, el SKU.
+  // El número va debajo en HTML; en el SVG solo las barras (y un <title> accesible).
+  async barcodeSvg(id: number): Promise<string> {
+    const product = await this.findOne(id);
+    const code = product.barcode ?? product.sku;
+    const svg = bwipjs.toSVG({
+      bcid: 'code128',
+      text: code,
+      scale: 3,
+      height: 12,
+      paddingwidth: 4,
+      paddingheight: 2,
+    });
+    const close = svg.indexOf('>') + 1;
+    return `${svg.slice(0, close)}<title>Código ${code}</title>${svg.slice(close)}`;
+  }
+
+  // Lo que escribe el lector de código de barras: código de fábrica o SKU
+  async lookup(rawCode: string) {
+    const code = rawCode.trim();
+    const product = await this.prisma.product.findFirst({
+      where: {
+        OR: [{ barcode: code }, { sku: { equals: code, mode: 'insensitive' } }],
+      },
+      include: withCategory,
+    });
+    if (!product) {
+      throw new NotFoundException(
+        `No hay ningún producto con el código ${code}`,
+      );
+    }
+    return product;
   }
 
   async findOne(id: number) {
