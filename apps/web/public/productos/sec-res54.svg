@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t"><title id="t">Resistencia para secadora</title>
+<defs><ellipse id="v" cx="70" cy="124" rx="7" ry="30" fill="none" stroke-width="4"/></defs>
+<g stroke="#021a4d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="200" cy="262" rx="170" ry="10" fill="#021a4d" opacity=".12" stroke="none"/>
+<rect x="30" y="196" width="340" height="24" rx="5" fill="#b7c0dc"/>
+<g fill="#fff"><rect x="74" y="154" width="26" height="44" rx="4"/><rect x="160" y="154" width="26" height="44" rx="4"/><rect x="246" y="154" width="26" height="44" rx="4"/><rect x="320" y="154" width="26" height="44" rx="4"/></g>
+<rect x="22" y="128" width="40" height="18" rx="3" fill="#e4e8f4"/>
+<path d="M44 124h24" stroke="#c41828" stroke-width="5"/>
+<!-- La espiral: la misma vuelta repetida cada 10 px -->
+<use href="#v"/><use href="#v" x="10"/><use href="#v" x="20"/><use href="#v" x="30"/><use href="#v" x="40"/><use href="#v" x="50"/><use href="#v" x="60"/>
+<use href="#v" x="70"/><use href="#v" x="80"/><use href="#v" x="90"/><use href="#v" x="100"/><use href="#v" x="110"/><use href="#v" x="120"/><use href="#v" x="130"/>
+<use href="#v" x="140"/><use href="#v" x="150"/><use href="#v" x="160"/><use href="#v" x="170"/><use href="#v" x="180"/><use href="#v" x="190"/><use href="#v" x="200"/>
+<use href="#v" x="210"/><use href="#v" x="220"/><use href="#v" x="230"/><use href="#v" x="240"/><use href="#v" x="250"/><use href="#v" x="260"/><use href="#v" x="270"/>
+</g></svg>

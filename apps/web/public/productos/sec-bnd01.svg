@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t"><title id="t">Banda para secadora</title>
+<g stroke="#021a4d" stroke-width="5" stroke-linejoin="round">
+<ellipse cx="200" cy="262" rx="170" ry="10" fill="#021a4d" opacity=".12" stroke="none"/>
+<path fill-rule="evenodd" fill="#2b3a6b" d="M30 164a170 76 0 1 0 340 0a170 76 0 1 0-340 0zM50 164a150 60 0 1 0 300 0a150 60 0 1 0-300 0z"/>
+<path fill-rule="evenodd" fill="#3a4a7a" d="M30 148a170 76 0 1 0 340 0a170 76 0 1 0-340 0zM50 148a150 60 0 1 0 300 0a150 60 0 1 0-300 0z"/>
+<ellipse cx="200" cy="148" rx="160" ry="68" fill="none" stroke="#6c779e" stroke-width="3"/>
+<path d="M70 196c30 18 80 26 130 26s100-8 130-26" fill="none" stroke="#fff" stroke-width="4" opacity=".3"/>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t"><title id="t">Timer de deshielo</title>
+<g stroke="#021a4d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="200" cy="262" rx="140" ry="10" fill="#021a4d" opacity=".12" stroke="none"/>
+<rect x="70" y="96" width="34" height="30" rx="4" fill="#b7c0dc"/>
+<rect x="70" y="186" width="34" height="30" rx="4" fill="#b7c0dc"/>
+<rect x="290" y="86" width="40" height="18" rx="3" fill="#e4e8f4"/>
+<rect x="290" y="122" width="40" height="18" rx="3" fill="#e4e8f4"/>
+<rect x="290" y="158" width="40" height="18" rx="3" fill="#e4e8f4"/>
+<rect x="290" y="194" width="40" height="18" rx="3" fill="#e4e8f4"/>
+<rect x="96" y="66" width="200" height="184" rx="14" fill="#fff"/>
+<circle cx="196" cy="156" r="58" fill="#dde2f5"/>
+<path d="M196 106v10M196 196v10M146 156h10M236 156h10M161 121l7 7M224 184l7 7M161 191l7-7M224 128l7-7" stroke-width="4"/>
+<circle cx="196" cy="156" r="24" fill="#3a4a7a"/>
+<path d="M196 156v-40" stroke="#c41828" stroke-width="7"/>
+<circle cx="196" cy="156" r="6" fill="#fff" stroke-width="3"/>
+</g></svg>

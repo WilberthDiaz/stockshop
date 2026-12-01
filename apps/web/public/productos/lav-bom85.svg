@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t"><title id="t">Bomba de desagüe para lavadora</title>
+<g stroke="#021a4d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="translate(-22 0)">
+<ellipse cx="210" cy="262" rx="160" ry="10" fill="#021a4d" opacity=".12" stroke="none"/>
+<rect x="112" y="78" width="16" height="26" rx="3" fill="#e4e8f4"/>
+<rect x="160" y="78" width="16" height="26" rx="3" fill="#e4e8f4"/>
+<rect x="70" y="100" width="130" height="118" rx="12" fill="#3a4a7a"/>
+<rect x="90" y="122" width="86" height="74" rx="14" fill="#c8763a"/>
+<path d="M98 138h70M98 152h70M98 166h70M98 180h70" stroke="#e39a5f" stroke-width="4"/>
+<rect x="250" y="56" width="44" height="62" rx="8" fill="#fff"/>
+<rect x="306" y="138" width="70" height="44" rx="8" fill="#fff"/>
+<path d="M286 72h16M364 148v24" stroke-width="4"/>
+<rect x="190" y="208" width="140" height="22" rx="8" fill="#b7c0dc"/>
+<circle cx="270" cy="160" r="64" fill="#fff"/>
+<circle cx="270" cy="160" r="36" fill="#dde2f5"/>
+<path d="M270 136v48M246 160h48" stroke="#3a4a7a" stroke-width="7"/>
+<circle cx="270" cy="160" r="8" fill="#c41828" stroke-width="3"/>
+</g></svg>
