@@ -64,11 +64,12 @@ export function LoginPage() {
     <main className="login">
       <div className="login__card">
         <Link to="/tienda" className="login__brand" aria-label="Ir a la tienda">
-          <img src="/gallo-marca-color.png" alt="" width="640" height="613" />
-          <span className="login__brand-text">
-            <span className="login__brand-top">Refrigeración</span>
-            <span className="login__brand-name">El Gallo</span>
-          </span>
+          <img
+            src="/gallo-horizontal.png"
+            alt="Refrigeración El Gallo"
+            width="180"
+            height="68"
+          />
         </Link>
 
         <h1 className="login__title">Iniciar sesión</h1>

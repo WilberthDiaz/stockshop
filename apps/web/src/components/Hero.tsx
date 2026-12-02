@@ -31,7 +31,7 @@ export function Hero() {
         <div className="hero__art">
           <div className="hero__logo">
             <img
-              src="/gallo-marca-color.png"
+              src="/gallo-completo.png"
               alt="Logo de Refrigeración El Gallo"
               width="640"
               height="613"

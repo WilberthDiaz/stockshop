@@ -1,8 +1,10 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { useCatalog, useCategories } from '../api/store'
+import { useCatalog } from '../api/store'
 import { useCart } from '../cart/CartContext'
+import { CategoryTileList } from '../components/CategoryTiles'
 import { ProductCard } from '../components/ProductCard'
+import { BrandLink, SiteStrip } from '../components/SiteChrome'
 import { SiteFooter } from '../components/SiteFooter'
 import { business, whatsappLink } from '../lib/business'
 
@@ -169,18 +171,27 @@ const APPLIANCE_OPTIONS = [
 
 function Check() {
   return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg width="20" height="20" {...iconProps} strokeWidth={2.4}>
       <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  )
+}
+
+function Target() {
+  return (
+    <svg width="28" height="28" {...iconProps}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1.2" />
+    </svg>
+  )
+}
+
+function Eye() {
+  return (
+    <svg width="28" height="28" {...iconProps}>
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
     </svg>
   )
 }
@@ -192,20 +203,10 @@ function InicioHeader() {
 
   return (
     <>
-      <div className="site-strip">
-        <div className="site-strip__inner">
-          <span>
-            {business.address.join(', ')}
-            {business.hours ? ` · ${business.hours}` : ''}
-          </span>
-          <span>
-            <a href={business.whatsappHref} target="_blank" rel="noreferrer">
-              WhatsApp {business.whatsapp}
-            </a>{' '}
-            · <a href={business.phoneHref}>Tel. {business.phone}</a>
-          </span>
-        </div>
-      </div>
+      <SiteStrip>
+        {business.address.join(', ')}
+        {business.hours ? ` · ${business.hours}` : ''}
+      </SiteStrip>
 
       <header className="ini-header">
         <div className="ini-header__bar">
@@ -231,19 +232,7 @@ function InicioHeader() {
             </svg>
           </button>
 
-          <Link to="/" className="brand ini-brand">
-            <img
-              className="brand__mark"
-              src="/gallo-marca-color.png"
-              alt=""
-              width="54"
-              height="52"
-            />
-            <span className="brand__text">
-              <span className="brand__top">Refrigeración</span>
-              <span className="brand__name">El Gallo</span>
-            </span>
-          </Link>
+          <BrandLink className="brand ini-brand" />
 
           <Link
             to="/carrito"
@@ -325,7 +314,7 @@ function Portada() {
         <div className="hero__art">
           <div className="hero__logo">
             <img
-              src="/gallo-marca-color.png"
+              src="/gallo-completo.png"
               alt="Logo de Refrigeración El Gallo"
               width="640"
               height="613"
@@ -437,7 +426,6 @@ function ComoTrabajamos() {
 }
 
 function Tienda() {
-  const { data: categories } = useCategories()
   const { data, isPending, isError } = useCatalog({ sort: 'newest', page: 1 })
   const featured = data?.data.slice(0, 4) ?? []
 
@@ -456,22 +444,7 @@ function Tienda() {
           </Link>
         </div>
 
-        {categories && categories.length > 0 && (
-          <ul className="tiles">
-            {categories.map((category) => (
-              <li key={category.slug}>
-                <Link to={`/tienda?category=${category.slug}`} className="tile">
-                  <span className="tile__name">{category.name}</span>
-                  <span className="tile__count">
-                    {category.productCount === 1
-                      ? '1 producto'
-                      : `${category.productCount} productos`}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+        <CategoryTileList />
 
         {isPending && <p className="status">Cargando productos…</p>}
         {isError && (
@@ -523,6 +496,28 @@ function Nosotros() {
             ))}
           </ul>
         </div>
+        {(business.mission || business.vision) && (
+          <div className="ini-mv">
+            {business.mission && (
+              <article className="ini-mv__card ini-mv__card--mission">
+                <h3 className="ini-mv__title">
+                  <Target />
+                  Misión
+                </h3>
+                <p>{business.mission}</p>
+              </article>
+            )}
+            {business.vision && (
+              <article className="ini-mv__card ini-mv__card--vision">
+                <h3 className="ini-mv__title">
+                  <Eye />
+                  Visión
+                </h3>
+                <p>{business.vision}</p>
+              </article>
+            )}
+          </div>
+        )}
       </div>
     </section>
   )

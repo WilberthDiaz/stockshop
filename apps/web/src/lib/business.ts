@@ -24,6 +24,11 @@ export const business = {
   hours: '', // ej. 'Lun a Sáb 9:00–19:00'
   about: '', // párrafo de presentación en "Nosotros"
   aboutPhoto: '', // ej. '/taller.jpg' (poner el archivo en apps/web/public)
+  // BORRADOR: confirmar o reescribir con el dueño antes de publicar.
+  mission:
+    'Mantener funcionando los aparatos de tu casa y tu negocio con reparaciones honestas, refacciones de calidad y atención puntual, a domicilio y en taller.',
+  vision:
+    'Ser el taller de línea blanca y refrigeración de mayor confianza de la región, reconocido por cumplir lo que promete y por darle seguimiento claro a cada servicio.',
   mapEmbedUrl: '', // "Compartir > Insertar un mapa" de Google Maps (solo la URL src)
   mapsHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     'Flores Magon 345, Col. Centro, 96600',

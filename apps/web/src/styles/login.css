@@ -28,30 +28,12 @@
 }
 
 .login__brand img {
-  width: 56px;
-  height: auto;
+  height: 64px;
+  width: auto;
 }
 
-.login__brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-  font-family: var(--font-display);
-  text-transform: uppercase;
-}
 
-.login__brand-top {
-  color: var(--color-action);
-  font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
 
-.login__brand-name {
-  color: var(--color-action);
-  font-size: var(--step-2);
-  font-weight: 700;
-}
 
 .login__title {
   font-family: var(--font-display);

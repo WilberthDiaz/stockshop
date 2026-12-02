@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import type { Role } from '../api/client'
 import { useLogout, useMe } from '../auth/auth'
@@ -53,13 +53,13 @@ export function AdminLayout() {
       <aside className="admin-side">
         <div className="admin-side__top">
           <Link to="/admin" className="admin-brand">
-            <span className="admin-brand__mark">
-              <img src="/gallo-marca-color.png" alt="" width="640" height="613" />
-            </span>
-            <span className="admin-brand__text">
-              <span className="admin-brand__top">Refrigeración</span>
-              <span className="admin-brand__name">El Gallo</span>
-            </span>
+            <img
+              className="admin-brand__logo"
+              src="/gallo-horizontal-claro.png"
+              alt="Refrigeración El Gallo"
+              width="170"
+              height="66"
+            />
           </Link>
           <button
             type="button"
@@ -119,7 +119,10 @@ export function AdminLayout() {
       </aside>
 
       <main className="admin-main">
-        <Outlet />
+        {/* Cada pantalla del panel se descarga al abrirla; el menú se queda */}
+        <Suspense fallback={<p className="status">Cargando…</p>}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )

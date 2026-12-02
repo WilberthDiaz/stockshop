@@ -51,40 +51,16 @@
   text-decoration: none;
 }
 
-.admin-brand__mark {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 5px;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+.admin-brand__logo {
+  display: block;
+  height: 52px;
+  width: auto;
+  max-width: 100%;
 }
 
-.admin-brand__mark img {
-  width: 100%;
-  height: auto;
-}
 
-.admin-brand__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-  font-family: var(--font-display);
-  text-transform: uppercase;
-}
 
-.admin-brand__top {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  opacity: 0.85;
-}
 
-.admin-brand__name {
-  font-size: var(--step-2);
-  font-weight: 700;
-}
 
 /* Menú */
 .admin-nav {

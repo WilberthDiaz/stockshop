@@ -8,8 +8,8 @@ import {
 } from 'react-router'
 import { useCategories } from '../api/store'
 import { useCart } from '../cart/CartContext'
-import { business } from '../lib/business'
 import { SessionLinks } from './SessionLinks'
+import { BrandLink, SiteStrip } from './SiteChrome'
 import { SiteFooter } from './SiteFooter'
 import { WhatsAppBanner } from './WhatsAppBanner'
 
@@ -35,33 +35,11 @@ export function Layout() {
 
   return (
     <>
-      <div className="site-strip">
-        <div className="site-strip__inner">
-          <span>Existencias actualizadas al momento</span>
-          <span>
-            <a href={business.whatsappHref} target="_blank" rel="noreferrer">
-              WhatsApp {business.whatsapp}
-            </a>{' '}
-            · <a href={business.phoneHref}>Tel. {business.phone}</a>
-          </span>
-        </div>
-      </div>
+      <SiteStrip>Existencias actualizadas al momento</SiteStrip>
 
       <header className="site-header">
         <div className="site-header__bar">
-          <Link to="/" className="brand">
-            <img
-              className="brand__mark"
-              src="/gallo-marca-color.png"
-              alt=""
-              width="54"
-              height="52"
-            />
-            <span className="brand__text">
-              <span className="brand__top">Refrigeración</span>
-              <span className="brand__name">El Gallo</span>
-            </span>
-          </Link>
+          <BrandLink />
           <form className="search" role="search" onSubmit={handleSearch}>
             <label htmlFor="search" className="visually-hidden">
               Buscar productos
@@ -77,6 +55,24 @@ export function Layout() {
             <button type="submit">Buscar</button>
           </form>
           <div className="header-actions">
+            <Link to="/" className="login-link" aria-label="Ir a la página de inicio">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 11.5 12 4l9 7.5" />
+                <path d="M5.5 10v10h13V10" />
+                <path d="M10 20v-6h4v6" />
+              </svg>
+              <span className="login-link__text">Inicio</span>
+            </Link>
             <SessionLinks />
             <Link
               to="/carrito"

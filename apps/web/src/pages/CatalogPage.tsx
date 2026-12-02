@@ -36,7 +36,8 @@ export function CatalogPage() {
     if (value) next.set(key, value)
     else next.delete(key)
     if (key !== 'page') next.delete('page')
-    setSearchParams(next)
+    // Cambiar el orden no mueve la página; categoría o página nueva sí suben
+    setSearchParams(next, { preventScrollReset: key === 'sort' })
   }
 
   const title = search

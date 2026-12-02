@@ -513,6 +513,54 @@ html {
   line-height: 1.5;
 }
 
+/* Misión y visión */
+.ini-mv {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.ini-mv__card {
+  flex: 1 1 360px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-brand);
+  border-radius: 14px;
+  padding: 28px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ini-mv__card--vision {
+  border-top-color: var(--color-action);
+}
+
+.ini-mv__card p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.ini-mv__title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.125rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.ini-mv__title svg {
+  flex: none;
+  color: var(--color-action);
+}
+
 .ini-points {
   list-style: none;
   margin: 0;
@@ -616,6 +664,8 @@ html {
   border: 1.5px solid var(--color-field);
   border-radius: 9px;
   background: var(--color-surface);
+  /* textarea no hereda la letra del sitio por sí solo */
+  font: inherit;
   font-weight: 400;
 }
 
@@ -635,11 +685,6 @@ html {
 }
 
 /* --- Ajustes para pantallas angostas --- */
-.ini-brand .brand__top,
-.ini-brand .brand__name {
-  white-space: nowrap;
-}
-
 @media (max-width: 639px) {
   .ini-section .tiles,
   .ini-section .product-grid {
