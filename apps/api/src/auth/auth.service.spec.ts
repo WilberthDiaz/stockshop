@@ -26,6 +26,7 @@ describe('AuthService', () => {
       id: 2,
       name: 'María',
       email: 'maria@taller.com',
+      phone: null,
       role: 'ADMIN',
       isActive: true,
       passwordHash: await hashPassword('secreta123'),
@@ -64,7 +65,7 @@ describe('AuthService', () => {
     await expect(
       service.login('maria@taller.com', 'secreta123'),
     ).rejects.toThrow(
-      new UnauthorizedException('Correo o contraseña incorrectos'),
+      new UnauthorizedException('Teléfono, correo o contraseña incorrectos'),
     );
     expect(jwt.signAsync).not.toHaveBeenCalled();
   });
@@ -74,9 +75,16 @@ describe('AuthService', () => {
 
     expect(result).toEqual({
       token: 'tok',
-      user: { id: 2, name: 'María', email: 'maria@taller.com', role: 'ADMIN' },
+      maxAgeMs: 8 * 60 * 60 * 1000,
+      user: {
+        id: 2,
+        name: 'María',
+        email: 'maria@taller.com',
+        phone: null,
+        role: 'ADMIN',
+      },
     });
-    expect(jwt.signAsync).toHaveBeenCalledWith({ sub: 2 });
+    expect(jwt.signAsync).toHaveBeenCalledWith({ sub: 2 }, { expiresIn: '8h' });
     expect(prisma.user.update).toHaveBeenCalledWith(
       expect.objectContaining({ data: { lastLoginAt: expect.any(Date) } }),
     );
@@ -89,5 +97,31 @@ describe('AuthService', () => {
         entityId: 2,
       }),
     );
+  });
+
+  it('sin "@" busca por teléfono, sin espacios ni guiones', async () => {
+    await service.login('923 555-0192', 'secreta123').catch(() => {});
+    expect(prisma.user.findUnique).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { phone: '9235550192' } }),
+    );
+  });
+
+  it('un texto que no es correo ni teléfono responde el mismo 401 sin consultar', async () => {
+    await expect(service.login('hola', 'secreta123')).rejects.toThrow(
+      new UnauthorizedException('Teléfono, correo o contraseña incorrectos'),
+    );
+    expect(prisma.user.findUnique).not.toHaveBeenCalled();
+  });
+
+  it('un cliente recibe una sesión de 30 días', async () => {
+    prisma.user.findUnique.mockResolvedValue({
+      ...maria,
+      email: null,
+      phone: '9235550192',
+      role: 'CUSTOMER',
+    });
+    const result = await service.login('9235550192', 'secreta123');
+    expect(result.maxAgeMs).toBe(720 * 60 * 60 * 1000);
+    expect(jwt.signAsync).toHaveBeenCalledWith({ sub: 2 }, { expiresIn: '720h' });
   });
 });

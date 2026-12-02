@@ -13,6 +13,7 @@ describe('ProductsService', () => {
     id: 2,
     name: 'María',
     email: 'maria@taller.com',
+    phone: null,
     role: 'ADMIN',
   };
   const bimetal = {

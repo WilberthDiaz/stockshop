@@ -42,12 +42,14 @@ export class ApiError extends Error {
 }
 
 // Quién inició sesión (lo que devuelve /auth/me). Nunca trae la contraseña.
-export type Role = 'SUPERADMIN' | 'ADMIN' | 'CUSTOMER'
+export type Role = 'SUPERADMIN' | 'ADMIN' | 'CUSTOMER' | 'TECHNICIAN'
 
 export interface SessionUser {
   id: number
   name: string
-  email: string
+  // Los clientes pueden no tener correo (entran con su teléfono)
+  email: string | null
+  phone: string | null
   role: Role
 }
 

@@ -20,13 +20,29 @@ export type AuditAction =
   | 'PAYROLL_WEEK_CREATED'
   | 'PAYROLL_WEEK_CLOSED'
   | 'PAYROLL_WEEK_REOPENED'
-  | 'PAYROLL_LINE_UPDATED';
+  | 'PAYROLL_LINE_UPDATED'
+  // Servicios: catálogo, registro de clientes y órdenes
+  | 'SERVICE_CREATED'
+  | 'SERVICE_UPDATED'
+  | 'CUSTOMER_REGISTERED'
+  | 'SERVICE_ORDER_CREATED'
+  | 'SERVICE_ORDER_ASSIGNED'
+  | 'SERVICE_ORDER_ADVANCED'
+  | 'SERVICE_ORDER_CANCELLED'
+  | 'SERVICE_ORDER_NOTE';
 
 export interface AuditEntry {
   userId: number;
   action: AuditAction;
   entityType:
-    'user' | 'product' | 'category' | 'movement' | 'employee' | 'payroll';
+    | 'user'
+    | 'product'
+    | 'category'
+    | 'movement'
+    | 'employee'
+    | 'payroll'
+    | 'service'
+    | 'service_order';
   entityId?: number;
   // Texto en español listo para mostrar en la auditoría
   summary: string;

@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
@@ -6,7 +7,12 @@ import {
 } from '@nestjs/common';
 import { AuditService } from '../audit/audit.service';
 import { hashPassword } from '../auth/password';
-import { normalizeEmail, SessionUser } from '../auth/session-user';
+import {
+  normalizeEmail,
+  normalizePhone,
+  SessionUser,
+} from '../auth/session-user';
+import { Prisma, Role } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -16,11 +22,34 @@ const publicUserSelect = {
   id: true,
   name: true,
   email: true,
+  phone: true,
   role: true,
   isActive: true,
   lastLoginAt: true,
   createdAt: true,
+  vehicle: true,
+  plates: true,
+  technicianServices: { select: { serviceId: true } },
 } as const;
+
+type UserRow = Prisma.UserGetPayload<{ select: typeof publicUserSelect }>;
+
+// technicianServices → serviceIds (lo que usa la pantalla de Usuarios)
+function toPublic({ technicianServices, ...user }: UserRow) {
+  return {
+    ...user,
+    serviceIds: (technicianServices ?? []).map((t) => t.serviceId),
+  };
+}
+
+// Lo que un ADMIN puede cambiarle a un técnico (lo demás, solo el superusuario)
+const TECHNICIAN_FIELDS = [
+  'phone',
+  'vehicle',
+  'plates',
+  'serviceIds',
+  'password',
+] as const;
 
 @Injectable()
 export class UsersService {
@@ -29,13 +58,19 @@ export class UsersService {
     private readonly audit: AuditService,
   ) {}
 
-  findAll() {
-    return this.prisma.user.findMany({
+  // Sin rol: el personal y los técnicos. Los clientes, con ?role=CUSTOMER
+  // (para ponerle contraseña nueva al que la olvidó).
+  async findAll(role?: Role) {
+    const users = await this.prisma.user.findMany({
       // Los eliminados no aparecen (siguen en la base por la auditoría)
-      where: { deletedAt: null },
+      where: {
+        deletedAt: null,
+        role: role ?? { not: 'CUSTOMER' },
+      },
       select: publicUserSelect,
       orderBy: { name: 'asc' },
     });
+    return users.map(toPublic);
   }
 
   async create(actor: SessionUser, dto: CreateUserDto) {
@@ -45,16 +80,34 @@ export class UsersService {
         'Solo un superusuario puede crear superusuarios',
       );
     }
-    const email = normalizeEmail(dto.email);
+    const role = dto.role ?? 'ADMIN';
+    const email = dto.email ? normalizeEmail(dto.email) : null;
+    const phone = this.cleanPhone(dto.phone);
+    if (role === 'TECHNICIAN' && !phone) {
+      throw new BadRequestException('El técnico necesita su teléfono');
+    }
+    if (role !== 'TECHNICIAN' && !email) {
+      throw new BadRequestException('Escribe el correo');
+    }
     const passwordHash = await hashPassword(dto.password);
+    const isTech = role === 'TECHNICIAN';
 
     return this.prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: {
           name: dto.name.trim(),
           email,
+          phone,
           passwordHash,
-          role: dto.role ?? 'ADMIN',
+          role,
+          vehicle: isTech ? dto.vehicle || null : null,
+          plates: isTech ? dto.plates || null : null,
+          technicianServices:
+            isTech && dto.serviceIds?.length
+              ? {
+                  create: dto.serviceIds.map((serviceId) => ({ serviceId })),
+                }
+              : undefined,
         },
         select: publicUserSelect,
       });
@@ -63,9 +116,9 @@ export class UsersService {
         action: 'USER_CREATED',
         entityType: 'user',
         entityId: user.id,
-        summary: `Creó al usuario ${user.name} (${user.email})`,
+        summary: `Creó al usuario ${user.name} (${user.email ?? user.phone})`,
       });
-      return user;
+      return toPublic(user);
     });
   }
 
@@ -78,12 +131,16 @@ export class UsersService {
       if (user.role === 'SUPERADMIN') {
         throw new ForbiddenException('No puedes modificar a un superusuario');
       }
-      const onlyPassword =
-        dto.password !== undefined &&
-        dto.name === undefined &&
-        dto.role === undefined &&
-        dto.isActive === undefined;
-      if (!onlyPassword) {
+      const sent = Object.keys(dto).filter(
+        (k) => dto[k as keyof UpdateUserDto] !== undefined,
+      );
+      const onlyPassword = sent.length === 1 && sent[0] === 'password';
+      // Los datos de trabajo de un técnico (vehículo, servicios…) los lleva la oficina
+      const onlyTechnicianData =
+        user.role === 'TECHNICIAN' &&
+        sent.length > 0 &&
+        sent.every((k) => (TECHNICIAN_FIELDS as readonly string[]).includes(k));
+      if (!onlyPassword && !onlyTechnicianData) {
         throw new ForbiddenException(
           'Solo el superusuario puede hacer este cambio',
         );
@@ -119,8 +176,43 @@ export class UsersService {
     if (dto.isActive === true && !user.isActive) {
       changes.isActive = { from: false, to: true };
     }
+    const phone =
+      dto.phone === undefined ? undefined : this.cleanPhone(dto.phone);
+    if (phone !== undefined && phone !== user.phone) {
+      changes.phone = { from: user.phone, to: phone };
+    }
+    for (const field of ['vehicle', 'plates'] as const) {
+      const value = dto[field] === undefined ? undefined : dto[field] || null;
+      if (value !== undefined && value !== user[field]) {
+        changes[field] = { from: user[field], to: value };
+      }
+    }
+    const becomesTech = (dto.role ?? user.role) === 'TECHNICIAN';
+    const finalPhone = phone === undefined ? user.phone : phone;
+    if (becomesTech && !finalPhone) {
+      throw new BadRequestException('El técnico necesita su teléfono');
+    }
 
     return this.prisma.$transaction(async (tx) => {
+      if (dto.serviceIds !== undefined) {
+        const before = (
+          await tx.technicianService.findMany({
+            where: { userId: id },
+            select: { serviceId: true },
+          })
+        ).map((t) => t.serviceId);
+        const after = [...new Set(dto.serviceIds)];
+        if (
+          before.length !== after.length ||
+          before.some((sid) => !after.includes(sid))
+        ) {
+          changes.serviceIds = { from: before, to: after };
+        }
+        await tx.technicianService.deleteMany({ where: { userId: id } });
+        await tx.technicianService.createMany({
+          data: after.map((serviceId) => ({ userId: id, serviceId })),
+        });
+      }
       const updated = await tx.user.update({
         where: { id },
         data: {
@@ -128,6 +220,9 @@ export class UsersService {
           role: dto.role,
           isActive: dto.isActive,
           passwordHash,
+          phone,
+          vehicle: dto.vehicle === undefined ? undefined : dto.vehicle || null,
+          plates: dto.plates === undefined ? undefined : dto.plates || null,
         },
         select: publicUserSelect,
       });
@@ -159,7 +254,7 @@ export class UsersService {
           summary: `Restableció la contraseña de ${updated.name}`,
         });
       }
-      return updated;
+      return toPublic(updated);
     });
   }
 
@@ -180,6 +275,8 @@ export class UsersService {
         data: {
           deletedAt: new Date(),
           isActive: false,
+          // Libera el teléfono para poder registrar a alguien más con él
+          phone: null,
           // Libera el correo para poder registrar a alguien más con él
           email: `eliminado-${id}-${Date.now()}@eliminado.invalid`,
         },
@@ -189,7 +286,7 @@ export class UsersService {
         action: 'USER_DELETED',
         entityType: 'user',
         entityId: id,
-        summary: `Eliminó a ${user.name} (${user.email})`,
+        summary: `Eliminó a ${user.name} (${user.email ?? user.phone})`,
       });
     });
   }
@@ -212,5 +309,15 @@ export class UsersService {
         'Debe quedar al menos un superusuario activo',
       );
     }
+  }
+
+  // undefined/vacío → null; si trae algo, debe ser un teléfono de 10 dígitos
+  private cleanPhone(raw: string | undefined): string | null {
+    if (!raw?.trim()) return null;
+    const phone = normalizePhone(raw);
+    if (!phone) {
+      throw new BadRequestException('Escribe un teléfono de 10 dígitos');
+    }
+    return phone;
   }
 }

@@ -10,6 +10,8 @@ import { MovementsModule } from './movements/movements.module';
 import { PayrollModule } from './payroll/payroll.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ProductsModule } from './products/products.module';
+import { ServiceOrdersModule } from './service-orders/service-orders.module';
+import { ServicesModule } from './services/services.module';
 import { StoreModule } from './store/store.module';
 import { UsersModule } from './users/users.module';
 
@@ -29,6 +31,8 @@ import { UsersModule } from './users/users.module';
     ProductsModule,
     MovementsModule,
     PayrollModule,
+    ServicesModule,
+    ServiceOrdersModule,
     StoreModule,
     UsersModule,
   ],

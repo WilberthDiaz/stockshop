@@ -15,12 +15,14 @@ describe('UsersService', () => {
     id: 1,
     name: 'Wilber',
     email: 'admin@elgallo.test',
+    phone: null,
     role: 'SUPERADMIN',
   };
   const maria = {
     id: 2,
     name: 'María',
     email: 'maria@taller.com',
+    phone: null,
     role: 'ADMIN',
     isActive: true,
   };
@@ -30,6 +32,7 @@ describe('UsersService', () => {
     id: 2,
     name: 'María',
     email: 'maria@taller.com',
+    phone: null,
     role: 'ADMIN',
   };
   const jose = { ...maria, id: 4, name: 'José', email: 'jose@taller.com' };
@@ -183,8 +186,10 @@ describe('UsersService', () => {
     it('la lista no incluye eliminados', async () => {
       prisma.user.findMany.mockResolvedValue([]);
       await service.findAll();
+      // Tampoco los clientes: esos se listan aparte con ?role=CUSTOMER
       expect(prisma.user.findMany.mock.calls[0][0].where).toEqual({
         deletedAt: null,
+        role: { not: 'CUSTOMER' },
       });
     });
 

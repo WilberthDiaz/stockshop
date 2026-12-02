@@ -71,26 +71,41 @@ enum Role {
   SUPERADMIN
   ADMIN
   CUSTOMER
+  // Atiende servicios a domicilio. En este proyecto aún no entra a la app:
+  // la oficina lo da de alta para poder asignarle órdenes.
+  TECHNICIAN
 }
 
 model User {
-  id           Int             @id @default(autoincrement())
-  name         String
-  // Se guarda sin espacios y en minúsculas
-  email        String          @unique
+  id                 Int                 @id @default(autoincrement())
+  name               String
+  // Se guarda sin espacios y en minúsculas. Opcional: los clientes y
+  // técnicos pueden entrar con su teléfono. Se exige teléfono o correo.
+  email              String?             @unique
+  // 10 dígitos, solo números (ej. "9235550192")
+  phone              String?             @unique
+  // Solo técnicos: lo que ve el cliente cuando va en camino
+  vehicle            String?
+  plates             String?
   // scrypt$<sal>$<hash>. Nunca sale de la API.
-  passwordHash String
-  role         Role            @default(ADMIN)
+  passwordHash       String
+  role               Role                @default(ADMIN)
   // Los usuarios no se borran: la auditoría los referencia
-  isActive     Boolean         @default(true)
-  lastLoginAt  DateTime?
+  isActive           Boolean             @default(true)
+  lastLoginAt        DateTime?
   // Eliminado por el superusuario: sale de la lista y no entra, pero su
   // historial sigue en la auditoría (por eso no se borra la fila)
-  deletedAt    DateTime?
-  auditLogs    AuditLog[]
-  movements    StockMovement[]
-  createdAt    DateTime        @default(now())
-  updatedAt    DateTime        @updatedAt
+  deletedAt          DateTime?
+  auditLogs          AuditLog[]
+  movements          StockMovement[]
+  // Servicios del catálogo que atiende (solo técnicos)
+  technicianServices TechnicianService[]
+  customerOrders     ServiceOrder[]      @relation("OrderCustomer")
+  technicianOrders   ServiceOrder[]      @relation("OrderTechnician")
+  cancelledOrders    ServiceOrder[]      @relation("OrderCancelledBy")
+  orderEvents        ServiceOrderEvent[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
 
   @@map("users")
 }
@@ -256,4 +271,136 @@ model ReceiptSettings {
   updatedAt    DateTime @updatedAt
 
   @@map("receipt_settings")
+}
+
+// ---------- Servicios ----------
+
+// Catálogo de servicios que el admin administra (como los productos).
+// "Quitar" un servicio es ocultarlo: las órdenes viejas lo referencian.
+model Service {
+  id          Int                 @id @default(autoincrement())
+  name        String              @unique
+  slug        String              @unique
+  description String
+  // Uno de SERVICE_ICONS (src/services/service-icons.ts)
+  icon        String
+  // "Desde $650". Vacío: "Precio después del diagnóstico"
+  priceFrom   Decimal?            @db.Decimal(10, 2)
+  visible     Boolean             @default(true)
+  sortOrder   Int                 @default(0)
+  technicians TechnicianService[]
+  orders      ServiceOrder[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  @@map("services")
+}
+
+// Qué servicios atiende cada técnico (para sugerir a quién asignar)
+model TechnicianService {
+  userId    Int
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  serviceId Int
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([userId, serviceId])
+  @@map("technician_services")
+}
+
+enum ApplianceType {
+  REFRIGERADOR
+  LAVADORA
+  SECADORA
+  MINISPLIT
+  ESTUFA
+  OTRO
+}
+
+enum VisitWindow {
+  MANANA
+  TARDE
+}
+
+// Recibido → Asignado → En camino → En reparación → Listo → Entregado
+enum ServiceStatus {
+  RECIBIDO
+  ASIGNADO
+  EN_CAMINO
+  EN_REPARACION
+  LISTO
+  ENTREGADO
+  CANCELADO
+}
+
+// EN_LINEA: la pidió el cliente en /servicios. TALLER: la levantó la oficina.
+enum ServiceOrigin {
+  EN_LINEA
+  TALLER
+}
+
+// Folio = "OS-" + id con 6 dígitos. Los folios no se borran ni se reutilizan:
+// una orden cancelada queda registrada (para el corte mensual).
+model ServiceOrder {
+  id              Int                 @id @default(autoincrement())
+  origin          ServiceOrigin       @default(EN_LINEA)
+  // Cuenta del cliente; vacía en órdenes de taller de alguien sin cuenta
+  customerId      Int?
+  customer        User?               @relation("OrderCustomer", fields: [customerId], references: [id], onDelete: Restrict)
+  // Copia del contacto al momento de la orden
+  contactName     String
+  contactPhone    String?
+  serviceId       Int
+  service         Service             @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  // Aparato (en órdenes de taller puede llenarse después o a mano)
+  appliance       ApplianceType?
+  // "2 puertas", "1 tina" u "Otro: horno de microondas"
+  applianceDetail String?
+  brand           String?
+  model           String?
+  // Fallas elegidas de la lista ("No centrifuga", …)
+  faults          String[]
+  description     String?
+  // Domicilio de esta visita (se copia: si el cliente se muda, no cambia)
+  street          String?
+  colonia         String?
+  references      String?
+  preferredDate   DateTime?           @db.Date
+  preferredWindow VisitWindow?
+  // Lo que confirma la oficina al asignar
+  technicianId    Int?
+  technician      User?               @relation("OrderTechnician", fields: [technicianId], references: [id], onDelete: Restrict)
+  visitDate       DateTime?           @db.Date
+  visitWindow     VisitWindow?
+  status          ServiceStatus       @default(RECIBIDO)
+  cancelReason    String?
+  cancelledAt     DateTime?
+  cancelledById   Int?
+  cancelledBy     User?               @relation("OrderCancelledBy", fields: [cancelledById], references: [id], onDelete: Restrict)
+  // Solo la ve el personal
+  internalNote    String?
+  events          ServiceOrderEvent[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@index([status, createdAt])
+  @@index([customerId])
+  @@index([technicianId, status])
+  @@index([createdAt])
+  @@map("service_orders")
+}
+
+// Cada cambio de etapa: arma la línea de tiempo que ve el cliente
+model ServiceOrderEvent {
+  id        Int           @id @default(autoincrement())
+  orderId   Int
+  order     ServiceOrder  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    ServiceStatus
+  // Texto para el cliente: "Técnico: Amador · visita el vie 5 dic, por la mañana"
+  message   String
+  userId    Int
+  user      User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  createdAt DateTime      @default(now())
+
+  @@index([orderId, createdAt])
+  @@map("service_order_events")
 }

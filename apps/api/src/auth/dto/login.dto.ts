@@ -1,11 +1,15 @@
 import { Transform } from 'class-transformer';
-import { IsEmail, IsString, MaxLength, MinLength } from 'class-validator';
-import { toNormalizedEmail } from '../session-user';
+import { IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
 
 export class LoginDto {
-  @Transform(toNormalizedEmail)
-  @IsEmail({}, { message: 'Escribe un correo válido' })
-  email: string;
+  // Teléfono o correo: si trae "@" es correo; si no, teléfono
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() : value,
+  )
+  @IsString()
+  @IsNotEmpty({ message: 'Escribe tu teléfono o correo' })
+  @MaxLength(120)
+  identifier: string;
 
   @IsString()
   @MinLength(1, { message: 'Escribe tu contraseña' })

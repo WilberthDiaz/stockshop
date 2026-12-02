@@ -24,8 +24,9 @@ export function useMe() {
 export function useLogin() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (credentials: { email: string; password: string }) =>
-      apiSend<SessionUser>('POST', '/auth/login', credentials),
+    // La API acepta teléfono o correo en "identifier"
+    mutationFn: ({ email, password }: { email: string; password: string }) =>
+      apiSend<SessionUser>('POST', '/auth/login', { identifier: email, password }),
     onSuccess: (user) => queryClient.setQueryData(meKey, user),
   })
 }

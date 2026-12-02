@@ -11,6 +11,7 @@ describe('MovementsService.register', () => {
     id: 2,
     name: 'María',
     email: 'maria@taller.com',
+    phone: null,
     role: 'ADMIN',
   };
   // La transacción: $queryRaw es el SELECT … FOR UPDATE que bloquea la fila
@@ -172,6 +173,7 @@ describe('MovementsService.registerBatch (lector: varias piezas a la vez)', () =
     id: 2,
     name: 'María',
     email: 'maria@taller.com',
+    phone: null,
     role: 'ADMIN',
   };
   const stock: Record<number, { name: string; stock: number }> = {

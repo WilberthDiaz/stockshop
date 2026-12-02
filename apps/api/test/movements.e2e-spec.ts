@@ -28,6 +28,7 @@ describe('Movimientos contra la base real', () => {
       id: user.id,
       name: user.name,
       email: user.email,
+      phone: null,
       role: user.role,
     };
   });

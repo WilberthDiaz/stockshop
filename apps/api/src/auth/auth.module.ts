@@ -20,5 +20,7 @@ import { SESSION_HOURS } from './session-cookie';
   ],
   controllers: [AuthController],
   providers: [AuthService],
+  // El registro de clientes (al pedir un servicio) también abre sesión
+  exports: [AuthService],
 })
 export class AuthModule {}

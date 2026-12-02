@@ -10,13 +10,20 @@ async function check<T extends object>(cls: new () => T, body: object) {
 }
 
 describe('correo con espacios o mayúsculas', () => {
-  it('LoginDto lo acepta y lo deja limpio', async () => {
+  it('LoginDto: "identifier" (teléfono o correo) llega sin espacios a los lados', async () => {
     const { dto, errors } = await check(LoginDto, {
-      email: '  Maria@Taller.com ',
+      identifier: '  Maria@Taller.com ',
       password: 'x',
     });
     expect(errors).toHaveLength(0);
-    expect(dto.email).toBe('maria@taller.com');
+    expect(dto.identifier).toBe('Maria@Taller.com');
+  });
+
+  it('LoginDto pide escribir el teléfono o correo', async () => {
+    const { errors } = await check(LoginDto, { identifier: '   ', password: 'x' });
+    expect(errors[0]?.constraints).toEqual(
+      expect.objectContaining({ isNotEmpty: 'Escribe tu teléfono o correo' }),
+    );
   });
 
   it('CreateUserDto lo acepta y lo deja limpio', async () => {

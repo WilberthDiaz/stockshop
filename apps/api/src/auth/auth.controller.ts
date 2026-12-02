@@ -29,11 +29,11 @@ export class AuthController {
     @Body() dto: LoginDto,
     @Res({ passthrough: true }) res: Response,
   ): Promise<SessionUser> {
-    const { token, user } = await this.authService.login(
-      dto.email,
+    const { token, maxAgeMs, user } = await this.authService.login(
+      dto.identifier,
       dto.password,
     );
-    res.cookie(SESSION_COOKIE, token, sessionCookieOptions());
+    res.cookie(SESSION_COOKIE, token, sessionCookieOptions(maxAgeMs));
     return user;
   }
 
